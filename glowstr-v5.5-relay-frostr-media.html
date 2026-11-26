@@ -7,7 +7,7 @@
 <title>GLOWSTR</title>
 <meta name="description" content="Glowstr — a retro privacy-first Nostr PWA client">
 <meta name="theme-color" content="#0a0a0a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-64E/cVcawRDDU86MHham7uqhhoWl01pbO9SglLR9Byo='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self' blob:; manifest-src 'self' data:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-vKXhCVLETXd0XVX3UyvMXpDLlztgqV7738Zcfp7ckt8='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self' blob:; manifest-src 'self' data:;">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIkdMT1dTVFIiLCAic2hvcnRfbmFtZSI6ICJHTE9XU1RSIiwgImRlc2NyaXB0aW9uIjogIlNlZSBUaHJvdWdoIHRoZSBOb2lzZSBcdTIwMTQgUHJpdmFjeS1maXJzdCBOb3N0ciBjbGllbnQiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBhMGEwYSIsICJ0aGVtZV9jb2xvciI6ICIjRkY2NjAwIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCMmFXVjNRbTk0UFNJd0lEQWdNVGt5SURFNU1pSStDanh5WldOMElIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCbWFXeHNQU0lqTUdFd1lUQmhJaTgrQ2p4eVpXTjBJSGc5SWpnaUlIazlJamdpSUhkcFpIUm9QU0l4TnpZaUlHaGxhV2RvZEQwaU1UYzJJaUJtYVd4c1BTSnViMjVsSWlCemRISnZhMlU5SWlOR1JqWTJNREFpSUhOMGNtOXJaUzEzYVdSMGFEMGlOQ0l2UGdvOGRHVjRkQ0I0UFNJNU5pSWdlVDBpTVRFd0lpQm1iMjUwTFdaaGJXbHNlVDBpYlc5dWIzTndZV05sSWlCbWIyNTBMWE5wZW1VOUlqUTRJaUJtYjI1MExYZGxhV2RvZEQwaVltOXNaQ0lnWm1sc2JEMGlJMFpHTmpZd01DSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krUnp3dmRHVjRkRDRLUEhSbGVIUWdlRDBpT1RZaUlIazlJakUxTUNJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJeE5pSWdabWxzYkQwaUkyTmpOVEl3TUNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSStSMHhQVjFOVVVqd3ZkR1Y0ZEQ0S1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
@@ -3055,9 +3055,17 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
           <input class="relay-input" id="relay-input" placeholder="wss://relay.example.com" />
           <button class="btn btn-small" data-glow-click="h0075">ADD</button>
         </div>
+        <div class="relay-add-box" style="flex-wrap:wrap;align-items:center;">
+          <label for="notification-relay">Activity notification relay</label>
+          <select class="relay-input" id="notification-relay" style="min-width:0;max-width:100%;">
+            <option value="">Automatic (two fastest)</option>
+          </select>
+        </div>
         <div class="info-box" style="margin-top:16px;">
           Relays are servers that store and transmit Nostr events.
           Connect to multiple relays for better censorship resistance.
+          The activity relay listens for mentions, replies, reactions, reposts and zaps.
+          It does not change your signer connection or DM inbox relays.
         </div>
 
         <div class="relay-section-title" style="margin-top:24px;color:var(--xmr-tor-glow);border-bottom-color:var(--xmr-tor-dim);">🧅 TOR / ONION RELAYS</div>
@@ -4769,6 +4777,11 @@ function initApp() {
   document.getElementById('dm-input').addEventListener('keydown', function(e) { if (e.key === 'Enter') sendDm(); });
   document.getElementById('dm-new-pubkey').addEventListener('keydown', function(e) { if (e.key === 'Enter') startDmConvo(); });
   document.getElementById('dm-nip17')?.addEventListener('change', () => subscribeUserSpecificEvents());
+  document.getElementById('notification-relay').addEventListener('change', e => {
+    _glowstrNotificationRelay = e.target.value;
+    try { localStorage.setItem(GLOWSTR_NOTIFICATION_RELAY_KEY, _glowstrNotificationRelay); } catch(e) {}
+    glowstrRefreshActivitySubscriptions();
+  });
   document.getElementById('profile-lookup').addEventListener('keydown', function(e) { if (e.key === 'Enter') lookupProfile(); });
 }
 
@@ -4975,6 +4988,7 @@ function glowstrResetAccountContext() {
     Object.values(state.relays || {}).forEach(r => {
       const ws = r?.ws;
       try { glowstrCloseSubscription(ws, 'user'); } catch(e) {}
+      try { glowstrCloseSubscription(ws, 'activity'); } catch(e) {}
       try {
         if (ws?._glowstrNip17InboxSub) {
           if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(['CLOSE', ws._glowstrNip17InboxSub]));
@@ -6127,16 +6141,26 @@ function glowstrRefreshCoreSubscriptions() {
 function subscribeUserSpecificEvents() {
   if (!state.publicKey || state.publicKey.length !== 64) return;
   const nip17On = !!document.getElementById('dm-nip17')?.checked;
-  const filters = [
-    {kinds:[3,10000,10002,10004,10030,10063,30000], authors:[state.publicKey], limit:20},
-    {kinds:[1,6,7,9735], '#p':[state.publicKey], limit:80}
-  ];
+  const filters = [{kinds:[3,10000,10002,10004,10030,10063,30000], authors:[state.publicKey], limit:20}];
   if (!nip17On) {
     filters.push({kinds:[4], '#p':[state.publicKey], limit:60});
     filters.push({kinds:[4], authors:[state.publicKey], limit:60});
   }
   glowstrConnectedRelays(2).forEach(r => glowstrReplaceSubscription(r.ws, 'user', filters));
+  glowstrRefreshActivitySubscriptions();
   if (nip17On) setTimeout(() => refreshNip17InboxSubscriptions().catch(()=>{}), 0);
+}
+
+function glowstrRefreshActivitySubscriptions() {
+  if (!state.publicKey || state.publicKey.length !== 64) return;
+  const targets = _glowstrNotificationRelay
+    ? [state.relays[_glowstrNotificationRelay]?.ws]
+    : glowstrConnectedRelays(2).map(r => r.ws);
+  const filters = [{kinds:[1,6,7,9735], '#p':[state.publicKey], limit:80}];
+  for (const {ws} of Object.values(state.relays)) {
+    if (targets.includes(ws)) glowstrReplaceSubscription(ws, 'activity', filters);
+    else glowstrCloseSubscription(ws, 'activity');
+  }
 }
 
 function logout() {
@@ -6327,6 +6351,9 @@ function updateTorStatus() {
 
 const GLOWSTR_CORE_RELAY_TARGET = 2;
 const _glowstrCoreRelayUrls = new Set();
+const GLOWSTR_NOTIFICATION_RELAY_KEY = 'glowstr_notification_relay';
+let _glowstrNotificationRelay = '';
+try { _glowstrNotificationRelay = localStorage.getItem(GLOWSTR_NOTIFICATION_RELAY_KEY) || ''; } catch(e) {}
 function glowstrConnectedRelays(max = GLOWSTR_CORE_RELAY_TARGET) {
   return Object.entries(state.relays || {}).filter(([,r])=>r?.ws?.readyState===WebSocket.OPEN)
     .sort((a,b)=>(Number(a[1].latency)||999999)-(Number(b[1].latency)||999999))
@@ -6437,6 +6464,7 @@ function connectRelay(url) {
     ws.onclose = () => {
       glowstrReleaseCoreRelay(url);
       glowstrRefreshCoreSubscriptions();
+      glowstrRefreshActivitySubscriptions();
       if (state.relays[url]?.status === 'connected') {
         // Was connected, now dropped — reconnect
         state.relays[url].status = 'disconnected';
@@ -7820,6 +7848,15 @@ function renderRelayList() {
     li.append(status, urlDiv, latency, remove);
     list.appendChild(li);
   });
+  const notificationRelay = document.getElementById('notification-relay');
+  notificationRelay.replaceChildren(new Option('Automatic (two fastest)', ''));
+  for (const [url, {status}] of Object.entries(state.relays)) {
+    notificationRelay.add(new Option(status === 'connected' ? url : `${url} (${status})`, url));
+  }
+  if (_glowstrNotificationRelay && !Object.hasOwn(state.relays, _glowstrNotificationRelay)) {
+    notificationRelay.add(new Option(`${_glowstrNotificationRelay} (not added)`, _glowstrNotificationRelay));
+  }
+  notificationRelay.value = _glowstrNotificationRelay;
   document.getElementById('stat-relays').textContent = Object.values(state.relays).filter(r => r.status === 'connected').length;
   updateTorStatus();
 }

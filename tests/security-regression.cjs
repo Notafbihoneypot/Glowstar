@@ -56,6 +56,9 @@ vm.runInContext(section('async function nip46Sign(', '// SW:'),c);
 vm.runInContext(section('function randomPastTimestamp(', '// ═══ REPLY THREAD VIEW'),c);
 vm.runInContext(section('// ═══ NIP-46 QR CODE LOGIN', '// NIP-46 signing request'),c);
 vm.runInContext(section('function logout()', 'function glowstrMaskPrivateKeyDisplay('),c);
+vm.runInContext(section('function glowstrReplaceSubscription(', 'function glowstrChunkPubkeys('),c);
+vm.runInContext(section('const GLOWSTR_CORE_RELAY_TARGET', 'function glowstrClaimCoreRelay('),c);
+vm.runInContext(section('function glowstrRefreshActivitySubscriptions(', 'function logout('),c);
 c._walletCapabilityState=null;
 const run=code=>vm.runInContext(code.includes('await ') ? '(async()=>{return '+code+';})()' : code,c);
 let passed=0;
@@ -145,6 +148,22 @@ c.WebSocket=FakeSocket;
   assert(requestedPerms.includes('sign_event'));
   assert(!requestedPerms.some(p=>p.startsWith('sign_event:')));
   pass('FROSTR handshake, separate transport/account keys, user-approved signing permissions, one-time secret disposal');
+
+  const relayUrls = ['wss://fast.test/', 'wss://second.test/', 'wss://activity.test/'];
+  const activityFrames = relayUrls.map(() => []);
+  c.testActivityRelays = Object.fromEntries(relayUrls.map((url,i) => [
+    url, {latency:10+i, ws:{readyState:FakeSocket.OPEN, send(raw){activityFrames[i].push(JSON.parse(raw));}}},
+  ]));
+  run('state.relays=testActivityRelays; glowstrRefreshActivitySubscriptions()');
+  assert.deepEqual(activityFrames.map(f => f.map(m => m[0])), [['REQ'], ['REQ'], []]);
+  run(`_glowstrNotificationRelay=${JSON.stringify(relayUrls[2])}; glowstrRefreshActivitySubscriptions()`);
+  assert.deepEqual(activityFrames[0][1], ['CLOSE', activityFrames[0][0][1]]);
+  assert.deepEqual(activityFrames[1][1], ['CLOSE', activityFrames[1][0][1]]);
+  assert.deepEqual(activityFrames[2][0]?.[2], {kinds:[1,6,7,9735], '#p':[account], limit:80});
+  run('testActivityRelays[_glowstrNotificationRelay].ws.readyState=3; glowstrRefreshActivitySubscriptions()');
+  assert.deepEqual(activityFrames.map(f => f.length), [2,2,1], 'A disconnected explicit relay must not fall back');
+  run("state.relays={}; _glowstrNotificationRelay=''");
+  pass('FROSTR activity can use a third relay without leaking the subscription to fallback relays');
   const signed=await run(`signEventUniversal({kind:1,created_at:1700000003,tags:[],content:'Threshold-backed note'})`);
   assert.equal(signed.pubkey,account);c.signed=signed;assert(await run('verifyEvent(signed)'));
   const encrypted=await run(`nip44EncryptUniversal('Private message', await derivePublicKey(testRecipientSecret))`);c.encrypted=encrypted;

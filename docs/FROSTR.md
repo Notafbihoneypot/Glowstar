@@ -30,6 +30,19 @@ reactions, NIP-17 seals, mute/relay/inbox lists, and relay authentication. Addit
 features may require a separate signer approval. No wildcard `sign_event`
 permission is requested.
 
+## Signer, activity and DM relays
+
+The NIP-46 relay carries requests to the signer and its responses. It does not
+control where Glowstr receives mentions, replies, reactions, reposts or zaps.
+To subscribe to those events on another relay, add it under **Relays** and
+choose it in **Activity notification relay**. **Automatic** uses the two
+fastest connected relays. A fixed selection does not fall back if it goes
+offline. The setting changes the activity subscription, not the feed, and
+does not enable Android push when the app is stopped.
+
+Gift-wrapped DMs use the recipient's published NIP-17 inbox relay list (kind
+10050), not the activity or NIP-46 relay.
+
 ## Sessions and logout
 
 Signing and encryption follow the selected signer. If FROSTR loses its connection

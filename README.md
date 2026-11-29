@@ -6,6 +6,12 @@ Start with [`docs/SECURITY-AUDIT-2026-11-10.md`](docs/SECURITY-AUDIT-2026-11-10.
 
 [`GLOWSTR_NOSTR_LEARNING.md`](GLOWSTR_NOSTR_LEARNING.md) tracks verified Nostr behavior, Glowstr decisions, and open interoperability checks.
 
+## Android 0.3.24
+
+- **Stay logged in** saves the Frost Fed Bunker pairing automatically. Closing Glowstr or losing the signer connection does not discard the pairing.
+- Keys / Signer is more compact. Stealth Mode and market data are under XMR; clearnet relay controls are under Relays.
+- Removed the startup animation delay, reduced feed filtering work, and fixed notes appearing after the first-party relay accepts them.
+
 ## Android 0.3.23
 
 - NIP-05 checkout discloses the $4 one-time XMR price and explains that names cannot be transferred or recovered if the buyer loses their Nostr key. Public sales are not enabled.

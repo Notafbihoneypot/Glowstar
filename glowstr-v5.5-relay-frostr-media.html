@@ -7,7 +7,7 @@
 <title>GLOWSTR</title>
 <meta name="description" content="Glowstr — a retro privacy-first Nostr PWA client">
 <meta name="theme-color" content="#0a0a0a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-vKXhCVLETXd0XVX3UyvMXpDLlztgqV7738Zcfp7ckt8='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src 'self' blob:; manifest-src 'self' data:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-S6g6tNCueio32GD6yUZ6r9Midt2KtVIh/SylDXu1mmE='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:; manifest-src 'self' data:;">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIkdMT1dTVFIiLCAic2hvcnRfbmFtZSI6ICJHTE9XU1RSIiwgImRlc2NyaXB0aW9uIjogIlNlZSBUaHJvdWdoIHRoZSBOb2lzZSBcdTIwMTQgUHJpdmFjeS1maXJzdCBOb3N0ciBjbGllbnQiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBhMGEwYSIsICJ0aGVtZV9jb2xvciI6ICIjRkY2NjAwIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCMmFXVjNRbTk0UFNJd0lEQWdNVGt5SURFNU1pSStDanh5WldOMElIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCbWFXeHNQU0lqTUdFd1lUQmhJaTgrQ2p4eVpXTjBJSGc5SWpnaUlIazlJamdpSUhkcFpIUm9QU0l4TnpZaUlHaGxhV2RvZEQwaU1UYzJJaUJtYVd4c1BTSnViMjVsSWlCemRISnZhMlU5SWlOR1JqWTJNREFpSUhOMGNtOXJaUzEzYVdSMGFEMGlOQ0l2UGdvOGRHVjRkQ0I0UFNJNU5pSWdlVDBpTVRFd0lpQm1iMjUwTFdaaGJXbHNlVDBpYlc5dWIzTndZV05sSWlCbWIyNTBMWE5wZW1VOUlqUTRJaUJtYjI1MExYZGxhV2RvZEQwaVltOXNaQ0lnWm1sc2JEMGlJMFpHTmpZd01DSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krUnp3dmRHVjRkRDRLUEhSbGVIUWdlRDBpT1RZaUlIazlJakUxTUNJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJeE5pSWdabWxzYkQwaUkyTmpOVEl3TUNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSStSMHhQVjFOVVVqd3ZkR1Y0ZEQ0S1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
@@ -82,7 +82,6 @@ body::after {
 @keyframes flicker { 0%,100%{opacity:1}92%{opacity:1}93%{opacity:.8}94%{opacity:1}96%{opacity:.9}97%{opacity:1} }
 @keyframes glowPulse { 0%,100%{text-shadow:0 0 8px var(--xmr-orange),0 0 20px rgba(255,102,0,.3)}50%{text-shadow:0 0 12px var(--xmr-orange-glow),0 0 30px rgba(255,102,0,.5)} }
 @keyframes slideIn { from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)} }
-@keyframes blink { 0%,100%{opacity:1}50%{opacity:0} }
 @keyframes bootUp { 0%{opacity:0;transform:scale(.95);filter:brightness(2)}50%{filter:brightness(1.5)}100%{opacity:1;transform:scale(1);filter:brightness(1)} }
 @keyframes loadSlide { 0%{left:-30%}100%{left:100%} }
 @keyframes sparkle { 0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)} }
@@ -95,26 +94,13 @@ body::after {
 @keyframes dotPulse { 0%,100%{opacity:.3}50%{opacity:1} }
 @keyframes spinSign { 0%{transform:rotate(0deg)}100%{transform:rotate(360deg)} }
 
-/* BOOT */
-#boot-screen {
-  position: fixed; inset: 0; background: var(--xmr-darker); z-index: 10000;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transition: opacity 0.8s ease;
-  font-family: var(--font-retro); font-size: 1.20rem; color: var(--xmr-orange);
-}
-#boot-screen.hidden { opacity: 0; pointer-events: none; }
-#boot-log { text-align: left; max-width: 600px; width: 90%; line-height: 1.8; }
-#boot-log .line { opacity: 0; animation: slideIn 0.3s forwards; }
-#boot-logo { font-family: var(--font-display); font-size: 2.50rem; font-weight: 900; letter-spacing: 6px; margin-bottom: 30px; animation: glowPulse 2s infinite; color: var(--xmr-orange); }
-.boot-cursor { animation: blink 0.6s infinite; }
-
 /* LANDING PAGE */
 #landing-page {
   position: fixed; inset: 0; background: var(--xmr-darker); z-index: 10001;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 30px;
 }
-#landing-page.hidden { opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+#landing-page[hidden] { display: none; }
 .landing-logo { font-family: var(--font-pixel); font-size: 2rem; font-weight: 900; letter-spacing: 4px; color: var(--xmr-orange); text-shadow: 3px 3px 0 #330d00, 0 0 20px rgba(255,102,0,0.4); animation: glowPulse 3s infinite; margin-bottom: 8px; }
 .landing-tagline { font-family: var(--font-retro); font-size: 1.4rem; color: var(--xmr-purple); letter-spacing: 4px; margin-bottom: 30px; text-shadow: 1px 1px 0 #1a0a33; }
 .landing-features { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-bottom: 40px; max-width: 700px; }
@@ -350,39 +336,20 @@ main { flex: 1; width: 100%; margin: 0 auto; padding: 0; }
 .btn-amber-sm:hover { background: var(--xmr-amber); color: #000; }
 
 /* LOGIN SECTIONS */
-.login-section { margin-bottom: 16px; border: 1px solid var(--xmr-gray); background: var(--xmr-darker); overflow: hidden; transition: border-color 0.3s; }
-.login-section:hover { border-color: var(--xmr-gray-light); }
-.login-section.amber-section { border-color: var(--xmr-amber-dim); background: linear-gradient(180deg, rgba(255,191,0,0.04) 0%, var(--xmr-darker) 100%); }
-.login-section.amber-section:hover { border-color: var(--xmr-amber); }
-.login-header { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; }
-.login-header:hover { background: rgba(255,255,255,0.02); }
-.login-header-left { display: flex; align-items: center; gap: 10px; }
-.login-header-icon { width: 32px; height: 32px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.10rem; flex-shrink: 0; }
-.login-header-icon.amber-icon-box { background: rgba(255,191,0,0.15); border: 1px solid var(--xmr-amber-dim); color: var(--xmr-amber); }
-.login-header-icon.nip07-icon-box { background: rgba(0,204,204,0.1); border: 1px solid rgba(0,204,204,0.3); color: var(--xmr-cyan); }
-.login-header-icon.nsec-icon-box { background: rgba(255,102,0,0.1); border: 1px solid var(--xmr-orange-dim); color: var(--xmr-orange); }
-.login-header-icon.gen-icon-box { background: rgba(0,255,102,0.08); border: 1px solid rgba(0,255,102,0.3); color: var(--xmr-green); }
-.login-header-title { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 2px; color: var(--xmr-text); }
-.login-header-badge { font-family: var(--font-retro); font-size: 0.90rem; padding: 2px 8px; border-radius: 2px; letter-spacing: 1px; }
-.badge-recommended { background: rgba(255,191,0,0.2); color: var(--xmr-amber); border: 1px solid var(--xmr-amber-dim); }
-.badge-advanced { background: rgba(255,255,255,0.05); color: var(--xmr-text-dim); border: 1px solid var(--xmr-gray); }
-.login-header-arrow { font-family: var(--font-retro); font-size: 1.20rem; color: var(--xmr-text-dim); transition: transform 0.3s; }
-.login-section.open .login-header-arrow { transform: rotate(90deg); }
-.login-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; padding: 0 16px; }
-.login-section.open .login-body { max-height: 800px; padding: 0 16px 16px; }
-#section-frostr.open .login-body { max-height: none; }
-#section-frostr ol { padding-left: 24px; list-style: decimal; }
-.login-desc { font-family: var(--font-retro); font-size: 1.00rem; color: var(--xmr-text-dim); line-height: 1.6; margin-bottom: 14px; }
-.login-desc strong { color: var(--xmr-text); font-weight: normal; }
-
-/* AMBER STEPS */
-.amber-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.amber-step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--xmr-gray); background: var(--xmr-dark); transition: border-color 0.2s; }
-.amber-step:hover { border-color: var(--xmr-amber-dim); }
-.step-num { width: 24px; height: 24px; border: 1px solid var(--xmr-amber-dim); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 0.90rem; color: var(--xmr-amber); flex-shrink: 0; margin-top: 2px; }
-.step-text { font-family: var(--font-retro); font-size: 0.95rem; color: var(--xmr-text-dim); line-height: 1.5; }
-.step-text strong { color: var(--xmr-amber); font-weight: normal; }
-.step-text a { color: var(--xmr-amber); }
+#view-keys > .profile-view { max-width: 560px; margin-inline: auto; }
+.setting-check { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
+.setting-check input { width:18px; height:18px; flex:none; }
+#keys-logged-out > .setting-check { margin-bottom:8px; }
+.login-section { border:1px solid var(--xmr-gray); background:var(--xmr-darker); }
+.login-section + .login-section { margin-top:4px; }
+.login-header { min-height:44px; padding:12px; line-height:20px; font-family:var(--font-display); cursor:pointer; }
+.login-header:hover, .login-section[open] > .login-header { background:rgba(255,255,255,.04); color:var(--xmr-orange); }
+.login-body { display:grid; gap:8px; padding:4px 12px 12px; }
+.login-body .profile-edit-input { margin-bottom:0; }
+.login-desc { color:var(--xmr-text-dim); line-height:1.45; margin:0; }
+.login-desc a { color:var(--xmr-amber); }
+.login-body .warning-box { margin:0; }
+.login-body .qr-login-uri { width:100%; }
 
 /* MODAL */
 .amber-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 500; align-items: center; justify-content: center; padding: 20px; }
@@ -979,16 +946,7 @@ main { flex: 1; width: 100%; margin: 0 auto; padding: 0; }
   .dm-input { font-size: 0.95rem; }
   .dm-msg { font-size: 0.95rem; max-width: 85%; }
 
-  .login-section { margin-bottom: 0; }
-  .login-header { padding: 12px; }
-  .login-header-title { font-size: 0.90rem; }
-  .login-header-badge { display: none; }
-  .login-body { padding: 12px; }
-  .login-desc { font-size: 0.95rem; }
   .key-input { font-size: 0.95rem; }
-  .amber-steps { gap: 8px; }
-  .amber-step { gap: 8px; }
-  .step-text { font-size: 0.95rem; }
 
   .btn { font-size: 0.90rem; padding: 8px 14px; letter-spacing: 1px; }
   .btn-small { font-size: 0.85rem; padding: 5px 10px; }
@@ -2147,36 +2105,11 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
 .compose-toolbar-btn:active { border-style: inset; }
 
 
-/* GLOWSTR_MOBILE_V3_START — mobile shell + privacy dashboard */
+/* GLOWSTR_MOBILE_V3_START — mobile shell */
 .mobile-bottom-nav,
 .mobile-more-backdrop,
 .mobile-more-sheet,
 .mobile-compose-close { display: none; }
-
-.privacy-view { max-width: 980px; margin: 0 auto; padding: 18px; }
-.privacy-hero { border: 1px solid var(--xmr-orange-dim); background: rgba(255,102,0,.035); padding: 18px; margin-bottom: 14px; }
-.privacy-hero h2 { margin: 0 0 6px; font-family: var(--font-pixel); color: var(--xmr-orange); font-size: 1rem; letter-spacing: 1px; }
-.privacy-hero p { margin: 0; color: var(--xmr-text-dim); line-height: 1.55; }
-.privacy-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
-.privacy-card { border: 1px solid var(--xmr-gray); background: rgba(255,255,255,.015); padding: 13px; min-height: 86px; }
-.privacy-card-label { color: var(--xmr-text-dim); font-family: var(--font-retro); font-size: .84rem; margin-bottom: 7px; }
-.privacy-card-value { font-family: var(--font-mono); color: var(--xmr-cyan); font-size: .98rem; overflow-wrap: anywhere; }
-.privacy-card-value.good { color: var(--xmr-green); }
-.privacy-card-value.warn { color: var(--xmr-amber); }
-.privacy-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-top: 12px; }
-.privacy-action { min-height: 48px; }
-.privacy-toggle-row { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px; border:1px solid var(--xmr-gray); margin-top:10px; }
-.privacy-toggle-copy strong { display:block; color:var(--xmr-text); margin-bottom:3px; }
-.privacy-toggle-copy span { color:var(--xmr-text-dim); font-size:.88rem; line-height:1.4; }
-.privacy-switch { position:relative; width:52px; min-width:52px; height:30px; border:1px solid var(--xmr-gray-light); background:#140d09; cursor:pointer; }
-.privacy-switch::after { content:''; position:absolute; width:22px; height:22px; left:3px; top:3px; background:var(--xmr-text-dim); transition:transform .16s ease,background .16s ease; }
-.privacy-switch[aria-checked="true"] { border-color:var(--xmr-green); }
-.privacy-switch[aria-checked="true"]::after { transform:translateX(22px); background:var(--xmr-green); }
-.security-header-results { margin-top:12px; border:1px solid var(--xmr-gray); padding:10px 12px; display:none; }
-.security-header-row { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px dashed rgba(255,255,255,.08); font-size:.88rem; }
-.security-header-row:last-child { border-bottom:0; }
-.security-pass { color:var(--xmr-green); }
-.security-warn { color:var(--xmr-amber); }
 
 @media (max-width: 760px) {
   html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
@@ -2253,9 +2186,6 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
   .dm-view { height:calc(100dvh - 126px - env(safe-area-inset-bottom)) !important; min-height:420px; }
   .dm-compose { position:sticky; bottom:0; z-index:4; background:#100a07; padding-bottom:max(6px,env(safe-area-inset-bottom)); }
   .toast { bottom:calc(76px + env(safe-area-inset-bottom)) !important; max-width:calc(100vw - 24px); }
-  .privacy-view { padding:12px; }
-  .privacy-grid, .privacy-actions { grid-template-columns:1fr; }
-  .privacy-hero { padding:14px; }
 }
 /* GLOWSTR_MOBILE_V3_END */
 
@@ -2710,11 +2640,6 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
   </div>
 </div>
 
-<div id="boot-screen" style="display:none;">
-  <div id="boot-logo">GLOWSTR</div>
-  <div id="boot-log"></div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <div class="amber-modal-overlay" id="amber-modal">
@@ -2802,7 +2727,6 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
     <button class="mobile-more-item" type="button" data-mobile-view="market">🛒 MARKET</button>
     <button class="mobile-more-item" type="button" data-mobile-view="wallet">ɱ XMR</button>
     <button class="mobile-more-item" type="button" data-mobile-view="relays">⇄ RELAYS</button>
-    <button class="mobile-more-item" type="button" data-mobile-view="privacy">🛡 PRIVACY</button>
     <button class="mobile-more-item" type="button" data-mobile-view="keys">⌘ KEYS / SIGNER</button>
     <button class="mobile-more-item" type="button" data-mobile-view="about">? ABOUT</button>
   </div>
@@ -3067,6 +2991,7 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
           The activity relay listens for mentions, replies, reactions, reposts and zaps.
           It does not change your signer connection or DM inbox relays.
         </div>
+        <button class="btn btn-small" id="disconnect-clearnet-relays" type="button">Disconnect clearnet relays briefly</button>
 
         <div class="relay-section-title" style="margin-top:24px;color:var(--xmr-tor-glow);border-bottom-color:var(--xmr-tor-dim);">🧅 TOR / ONION RELAYS</div>
         <div class="tor-info-box">
@@ -3277,203 +3202,77 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
         <div class="relay-section-title">IDENTITY VAULT</div>
 
         <div id="keys-logged-out">
-          <div class="info-box">
-            Choose how to connect your Nostr identity. We recommend
-            <strong style="color:var(--xmr-amber);">Amber</strong> for Android users
-            — your private key never leaves the signer app.
-            Or use <strong>Private Key Login</strong> for quick testing.
-          </div>
-
-          <!-- STAY LOGGED IN -->
-          <label style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:8px 0;background:linear-gradient(180deg,rgba(0,255,102,0.06),rgba(0,170,68,0.03));border:1px solid var(--xmr-green);cursor:pointer;font-family:var(--font-retro);font-size:0.95rem;color:var(--xmr-text);">
-            <input type="checkbox" id="login-persist-checkbox" checked data-glow-change="h0096" style="margin-top:3px;width:18px;height:18px;cursor:pointer;flex-shrink:0;" />
-            <div style="flex:1;">
-              <div style="color:var(--xmr-green);font-weight:bold;">★ Stay logged in on this device</div>
-              <div style="color:var(--xmr-text-dim);font-size:0.85rem;margin-top:3px;line-height:1.4;">
-                When ON in the Android app, Glowstr remembers your identity and keeps local signing keys encrypted by Android Keystore.
-                Raw nsec keys are never written to WebView/localStorage. Turn OFF on shared/public devices.
-              </div>
-            </div>
+          <label class="setting-check">
+            <input type="checkbox" id="login-persist-checkbox" checked data-glow-change="h0096" />
+            <span>Stay logged in on this device</span>
           </label>
 
-          <!-- AMBER -->
-          <div class="login-section amber-section open" id="section-amber">
-            <div class="login-header" data-glow-click="h0097">
-              <div class="login-header-left">
-                <div class="login-header-icon amber-icon-box">⚡</div>
-                <div class="login-header-title">AMBER SIGNER</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="login-header-badge badge-recommended">RECOMMENDED</div>
-                <div class="login-header-arrow">▸</div>
-              </div>
-            </div>
+          <details class="login-section" id="section-amber" name="login-method">
+            <summary class="login-header">Amber</summary>
             <div class="login-body">
-              <div class="login-desc">
-                <strong>Amber</strong> is the premier Nostr key manager for Android.
-                Your private key stays safely inside Amber — Glowstr never sees it.
-                Supports NIP-55 (Android intents) and NIP-46 (remote signing).
-              </div>
-              <div class="amber-steps">
-                <div class="amber-step">
-                  <div class="step-num">1</div>
-                  <div class="step-text"><strong>Install Amber</strong> from <a href="https://github.com/greenart7c3/Amber/releases" target="_blank" rel="noopener noreferrer" style="color:var(--xmr-amber);">GitHub</a> or F-Droid. Import or create your Nostr key inside Amber.</div>
-                </div>
-                <div class="amber-step">
-                  <div class="step-num">2</div>
-                  <div class="step-text">Tap <strong>Connect with Amber</strong> below. On Android, Amber opens automatically. On desktop, you'll paste from clipboard.</div>
-                </div>
-                <div class="amber-step">
-                  <div class="step-num">3</div>
-                  <div class="step-text"><strong>Approve</strong> in Amber. Your pubkey returns to Glowstr — you're in. All future signing goes through Amber securely.</div>
-                </div>
-              </div>
-              <button class="btn-amber" data-glow-click="h0098">
-                <span class="amber-icon"></span> CONNECT WITH AMBER
-              </button>
-              <div style="margin-top:12px;">
-                <button class="btn-amber-sm" data-glow-click="h0099" style="width:100%;border-color:var(--xmr-amber-dim);color:var(--xmr-amber-dim);">OR PASTE BUNKER URL (NIP-46)</button>
-              </div>
+              <p class="login-desc">Approve the connection in Amber. Your private key stays in Amber. <a href="https://github.com/greenart7c3/Amber/releases" target="_blank" rel="noopener noreferrer">Get Amber</a></p>
+              <button class="btn-amber" type="button" data-glow-click="h0098">Connect with Amber</button>
+              <button class="btn-amber-sm" type="button" data-glow-click="h0099">Paste bunker link</button>
             </div>
-          </div>
+          </details>
 
-          <div class="login-section" id="section-frostr">
-            <div class="login-header" data-glow-action="frostr-toggle">
-              <div class="login-header-left">
-                <div class="login-header-icon nip07-icon-box">❄</div>
-                <div class="login-header-title">FROSTR THRESHOLD SIGNER</div>
-              </div>
-              <div class="login-header-badge badge-advanced">NIP-46</div>
-            </div>
+          <details class="login-section" id="section-frostr" name="login-method">
+            <summary class="login-header">Frost Fed Bunker / FROSTR</summary>
             <div class="login-body">
-              <div class="login-desc">Connect your <strong>FROSTR / Igloo</strong> signer. Your account key and shares stay in your signers; Glowstr receives signatures and encrypted messages through NIP-46.</div>
-              <ol class="login-desc">
-                <li>Set up a FROSTR group, such as 2 of 3, outside Glowstr. Keep shares on separate devices and one backup offline.</li>
-                <li>Keep Igloo Server and another group signer online to meet your threshold.</li>
-                <li>Enter your group account npub and press CONNECT FROSTR. Paste the nostrconnect:// link into Igloo's NIP-46 Connect box (or scan the QR), then approve Glowstr.</li>
-              </ol>
-              <label class="key-label" for="frostr-account-pubkey">ACCOUNT NPUB (FROM YOUR FROSTR GROUP)</label>
-              <input class="profile-edit-input" id="frostr-account-pubkey" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="npub1… or 64-character hex public key" />
-              <label class="key-label" for="frostr-bunker-url">BUNKER URL (OPTIONAL — LEAVE BLANK FOR IGLOO)</label>
-              <input class="profile-edit-input" type="password" id="frostr-bunker-url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bunker://…?relay=wss://…&amp;secret=…" />
-              <button class="btn" id="frostr-connect-btn" data-glow-action="frostr-connect" style="width:100%;">CONNECT FROSTR</button>
+              <label class="key-label" for="frostr-account-pubkey">Group public key (npub)</label>
+              <input class="profile-edit-input" id="frostr-account-pubkey" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="npub1…" />
+              <label class="key-label" for="frostr-bunker-url">Bunker link</label>
+              <input class="profile-edit-input" type="password" id="frostr-bunker-url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bunker://…" />
+              <p class="login-desc">Paste the link from Frost Fed Bunker. Using Igloo Server? Leave the link blank, then copy or scan the code Glowstr generates. <a href="https://github.com/FROSTR-ORG/igloo-server" target="_blank" rel="noopener noreferrer">Igloo setup</a></p>
+              <button class="btn" id="frostr-connect-btn" type="button" data-glow-action="frostr-connect">Connect FROSTR</button>
               <div id="frostr-nc-container" style="text-align:center;display:none;">
                 <div class="qr-login-canvas" id="frostr-nc-canvas"></div>
-                <div class="qr-login-status waiting" id="frostr-nc-status"></div>
-                <div class="qr-login-uri" id="frostr-nc-uri" data-glow-action="copy-self"></div>
-                <div style="font-family:var(--font-retro);font-size:0.95rem;color:var(--xmr-text-dim);margin-top:6px;">Tap the link to copy · Igloo → NIP-46 → Connect</div>
-                <button class="btn btn-small" data-glow-action="qr-login-cancel" style="margin-top:10px;border-color:var(--xmr-text-dim);color:var(--xmr-text-dim);">CANCEL</button>
+                <div class="qr-login-status waiting" id="frostr-nc-status" role="status"></div>
+                <button class="qr-login-uri" id="frostr-nc-uri" type="button" aria-label="Copy Igloo connection link" data-glow-action="copy-self"></button>
+                <button class="btn btn-small" type="button" data-glow-action="qr-login-cancel">Cancel</button>
               </div>
-              <div class="login-desc" style="margin-top:12px;">Use gift-wrapped NIP-17 for messages. Signer approvals still matter: keep permissions narrow and review signing requests. Stay logged in remembers the client session securely in the Android app; browsers reconnect after their session ends.</div>
-              <a href="https://github.com/FROSTR-ORG/igloo-server" target="_blank" rel="noopener noreferrer">Igloo Server setup ↗</a>
             </div>
-          </div>
+          </details>
 
-          <!-- NIP-07 -->
-          <div class="login-section" id="section-qrlogin">
-            <div class="login-header" data-glow-click="h0100">
-              <div class="login-header-left">
-                <div class="login-header-icon" style="background:rgba(0,204,204,0.1);border-color:rgba(0,204,204,0.3);">📱</div>
-                <div class="login-header-title">QR CODE LOGIN (NIP-46)</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="login-header-badge badge-advanced" style="border-color:var(--xmr-cyan);color:var(--xmr-cyan);">SCAN</div>
-                <div class="login-header-arrow">▸</div>
-              </div>
-            </div>
+          <details class="login-section" id="section-qrlogin" name="login-method">
+            <summary class="login-header">QR code signer</summary>
             <div class="login-body">
-              <div class="login-desc">
-                Scan a QR code with <strong>Amber</strong>, <strong>nsec.app</strong>, or any NIP-46 compatible signer.
-                Your private key never touches this device — the signer handles all signing remotely.
-              </div>
-              <button class="btn" data-glow-click="h0101" style="width:100%;border-color:var(--xmr-cyan);color:var(--xmr-cyan);">GENERATE QR CODE</button>
+              <p class="login-desc">Scan or copy the code into a NIP-46 signer. Your private key stays in the signer.</p>
+              <button class="btn" type="button" data-glow-click="h0101">Generate QR code</button>
               <div id="qr-login-container" style="text-align:center;display:none;">
                 <div class="qr-login-canvas" id="qr-login-canvas"></div>
-                <div class="qr-login-status waiting" id="qr-login-status">
-                  <span style="display:inline-block;animation:spinSign 1s linear infinite;">⟳</span> Waiting for signer to connect...
-                </div>
-                <div class="qr-login-uri" id="qr-login-uri" data-glow-click="h0102"></div>
-                <div style="font-family:var(--font-retro);font-size:0.95rem;color:var(--xmr-text-dim);margin-top:6px;">Tap URI above to copy · Paste into any NIP-46 signer</div>
-                <button class="btn btn-small" data-glow-click="h0103" style="margin-top:10px;border-color:var(--xmr-text-dim);color:var(--xmr-text-dim);">CANCEL</button>
+                <div class="qr-login-status waiting" id="qr-login-status" role="status"></div>
+                <button class="qr-login-uri" id="qr-login-uri" type="button" aria-label="Copy signer connection link" data-glow-click="h0102"></button>
+                <button class="btn btn-small" type="button" data-glow-click="h0103">Cancel</button>
               </div>
             </div>
-          </div>
+          </details>
 
-          <!-- NIP-07 -->
-          <div class="login-section" id="section-nip07">
-            <div class="login-header" data-glow-click="h0104">
-              <div class="login-header-left">
-                <div class="login-header-icon nip07-icon-box">🔌</div>
-                <div class="login-header-title">BROWSER EXTENSION (NIP-07)</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="login-header-badge badge-advanced">DESKTOP</div>
-                <div class="login-header-arrow">▸</div>
-              </div>
-            </div>
+          <details class="login-section" name="login-method">
+            <summary class="login-header">Browser extension</summary>
             <div class="login-body">
-              <div class="login-desc">Connect using a browser extension like <strong>Alby</strong>, <strong>nos2x</strong>, or <strong>Nostr Connect</strong>. The extension holds your key and signs events for you.</div>
-              <button class="btn" data-glow-click="h0105" style="width:100%;">CONNECT EXTENSION</button>
+              <p class="login-desc">Use Alby, nos2x, or another NIP-07 extension. The extension holds your private key.</p>
+              <button class="btn" type="button" data-glow-click="h0105">Connect extension</button>
             </div>
-          </div>
+          </details>
 
-          <!-- NSEC -->
-          <div class="login-section" id="section-nsec">
-            <div class="login-header" data-glow-click="h0106">
-              <div class="login-header-left">
-                <div class="login-header-icon nsec-icon-box">🔑</div>
-                <div class="login-header-title">PRIVATE KEY LOGIN</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="login-header-badge badge-advanced">QUICK LOGIN</div>
-                <div class="login-header-arrow">▸</div>
-              </div>
-            </div>
+          <details class="login-section" id="section-nsec" name="login-method">
+            <summary class="login-header">Private key</summary>
             <div class="login-body">
-              <div class="warning-box" style="margin-top:0;">
-                ⚠ <strong style="color:#fff;">SECURITY WARNING</strong><br><br>
-                Pasting your private key into ANY web app exposes it to risk:
-                browser extensions, XSS attacks, clipboard history, and
-                shoulder-surfing can all compromise your key.<br><br>
-                This method works and lets you <strong style="color:#fff;">read the global feed
-                AND post notes</strong> — but your key lives in browser memory
-                for the session. For daily use, Amber or a NIP-07 extension
-                is far safer since your key never touches the web page.
-              </div>
-              <div class="login-desc">
-                Paste your <strong>hex private key</strong> (64 chars) or <strong>nsec1...</strong> below.
-                Your public key will be derived automatically and you'll be able
-                to read feeds and publish notes immediately.
-              </div>
-              <input class="key-input" id="nsec-input" type="password" placeholder="nsec1... or 64-char hex private key" autocomplete="off" autocapitalize="none" spellcheck="false" />
-              <button class="btn" data-glow-click="h0107" style="width:100%;">LOGIN WITH PRIVATE KEY</button>
+              <p class="warning-box"><strong>Use a signer when possible.</strong> Pasting a private key exposes it to this page, the clipboard, and any malicious browser extension.</p>
+              <label class="key-label" for="nsec-input">Private key (nsec or 64-character hex)</label>
+              <input class="key-input" id="nsec-input" type="password" placeholder="nsec1…" autocomplete="off" autocapitalize="none" spellcheck="false" />
+              <button class="btn" type="button" data-glow-click="h0107">Log in with private key</button>
             </div>
-          </div>
+          </details>
 
-          <!-- GENERATE -->
-          <div class="login-section" id="section-generate">
-            <div class="login-header" data-glow-click="h0108">
-              <div class="login-header-left">
-                <div class="login-header-icon gen-icon-box">✦</div>
-                <div class="login-header-title">NEW IDENTITY</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <div class="login-header-badge badge-advanced">NEW USER</div>
-                <div class="login-header-arrow">▸</div>
-              </div>
-            </div>
+          <details class="login-section" name="login-method">
+            <summary class="login-header">Create a new identity</summary>
             <div class="login-body">
-              <div class="login-desc">
-                Generate a fresh Nostr keypair right in your browser.
-                You'll get a private key and public key instantly, and you
-                can start posting to the global feed immediately.<br><br>
-                <strong>⚠ CRITICAL: Copy your private key and save it somewhere safe.</strong>
-                If you lose it, your identity is gone forever. For long-term
-                use, import your private key into Amber.
-              </div>
-              <button class="btn" data-glow-click="h0109" style="width:100%;">GENERATE KEYPAIR &amp; LOGIN</button>
+              <p class="login-desc"><strong>Back up your new private key somewhere safe.</strong> If you lose it, no one can recover your identity.</p>
+              <button class="btn" type="button" data-glow-click="h0109">Create identity</button>
             </div>
-          </div>
+          </details>
         </div>
 
         <!-- LOGGED IN -->
@@ -3494,10 +3293,11 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
               <button class="btn btn-small" type="button" data-glow-action="copy-private-key">COPY PRIVATE KEY</button>
             </div>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;padding:8px 12px;margin-top:16px;background:rgba(0,255,102,0.04);border:1px solid var(--xmr-green);cursor:pointer;font-family:var(--font-retro);font-size:0.9rem;color:var(--xmr-text);">
-            <input type="checkbox" id="loggedin-persist-checkbox" data-glow-change="h0112" style="width:16px;height:16px;cursor:pointer;" />
-            <span>★ Stay logged in and restore signer on this device</span>
+          <label class="setting-check">
+            <input type="checkbox" id="loggedin-persist-checkbox" data-glow-change="h0112" />
+            <span>Stay logged in on this device</span>
           </label>
+          <p class="warning-box" id="remembered-login-status" role="status" hidden></p>
           <button class="btn" id="reconnect-signer-btn" type="button" style="display:none;width:100%;margin-top:8px;border-color:var(--xmr-amber);color:var(--xmr-amber);">RECONNECT SIGNER</button>
           <button class="btn" data-glow-click="h0113" style="width:100%;margin-top:8px;border-color:var(--xmr-red);color:var(--xmr-red);">DISCONNECT</button>
         </div>
@@ -3635,9 +3435,15 @@ https://another-server.example"></textarea>
     <!-- MONERO WALLET HUB -->
     <div class="view" id="view-wallet">
       <div class="wallet-view">
+        <div class="wallet-section">
+          <div class="wallet-section-body">
+            <label class="setting-check"><input type="checkbox" id="stealth-mode" /> Stealth mode (limit remote media and block market data)</label>
+            <label class="setting-check"><input type="checkbox" id="xmr-market-data" /> Load market data from CoinGecko</label>
+          </div>
+        </div>
 
         <!-- 0. XMR MARKET DASHBOARD -->
-        <div class="wallet-section">
+        <div class="wallet-section" id="xmr-market-panel" hidden>
           <div class="wallet-section-title">
             ɱ XMR MARKET — LIVE PRICE & STATS
             <button class="btn btn-small" data-glow-click="h0126" style="float:right;font-size:0.55rem;margin-top:-2px;">🔄 REFRESH</button>
@@ -3996,43 +3802,6 @@ https://another-server.example"></textarea>
       </div>
     </div>
 
-    
-    <!-- GLOWSTR_MOBILE_V3_START: PRIVACY -->
-    <div class="view" id="view-privacy">
-      <div class="privacy-view">
-        <div class="privacy-hero">
-          <h2>🛡 PRIVACY DASHBOARD</h2>
-          <p>See what Glowstr can expose before you use it. Stealth Mode disables optional market-data calls and keeps privacy-sensitive extras quiet without touching your signer or private keys.</p>
-        </div>
-        <div class="privacy-grid">
-          <div class="privacy-card"><div class="privacy-card-label">SIGNER</div><div class="privacy-card-value" id="privacy-signer">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">PRIVATE KEY IN PAGE</div><div class="privacy-card-value" id="privacy-key">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">CONNECTED RELAYS</div><div class="privacy-card-value" id="privacy-relays">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">TOR / ONION RELAYS</div><div class="privacy-card-value" id="privacy-tor">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">DIRECT MESSAGES</div><div class="privacy-card-value" id="privacy-dm">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">REMOTE NOTE IMAGES</div><div class="privacy-card-value good">CLICK TO LOAD</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">XMR MARKET DATA</div><div class="privacy-card-value" id="privacy-market">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">PAGE CSP</div><div class="privacy-card-value" id="privacy-csp">—</div></div>
-          <div class="privacy-card"><div class="privacy-card-label">CLIENT CONTEXT</div><div class="privacy-card-value" id="privacy-client-context">—</div></div>
-        </div>
-
-        <div class="privacy-toggle-row">
-          <div class="privacy-toggle-copy"><strong>STEALTH MODE</strong><span>Suppress optional external market calls. Existing click-to-load note media stays private-by-default.</span></div>
-          <button class="privacy-switch" id="privacy-stealth-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle Stealth Mode"></button>
-        </div>
-        <div class="privacy-toggle-row">
-          <div class="privacy-toggle-copy"><strong>XMR MARKET DATA</strong><span>When enabled, CoinGecko is contacted only while the XMR view is open—not during Glowstr startup.</span></div>
-          <button class="privacy-switch" id="privacy-market-toggle" type="button" role="switch" aria-checked="true" aria-label="Toggle XMR market data"></button>
-        </div>
-
-        <div class="privacy-actions">
-          <button class="btn privacy-action" id="privacy-check-headers" type="button">CHECK DEPLOYMENT HEADERS</button>
-          <button class="btn privacy-action" id="privacy-disconnect-clearnet" type="button">DISCONNECT CLEARNET RELAYS</button>
-        </div>
-        <div class="security-header-results" id="security-header-results"></div>
-      </div>
-    </div>
-    <!-- GLOWSTR_MOBILE_V3_END: PRIVACY -->
 
     <!-- ABOUT -->
     <div class="view" id="view-about">
@@ -4447,8 +4216,6 @@ async function signNostrEvent(eventTemplate, privKeyHex) {
   return event;
 }
 
-function preloadCrypto() { /* no-op: crypto is inline */ }
-
 function glowstrRequestedEventSnapshot(eventTemplate) {
   return {
     pubkey: eventTemplate.pubkey || state.publicKey || null,
@@ -4508,9 +4275,12 @@ async function signEventUniversal(eventTemplate) {
     return null;
   }
   if (epoch !== _glowstrSignerEpoch || account !== state.publicKey || m !== state.signerMethod) throw new Error('Signer changed during request');
-  if (!isSafeRelayEventShape(signed)) throw new Error('Signer returned malformed event');
-  if (state.publicKey && signed.pubkey !== state.publicKey) throw new Error('Signer returned event for wrong pubkey');
-  if (!(await verifyEvent(signed))) throw new Error('Signer returned invalid event signature');
+  // External signer boundaries already validate the exact request and its signature.
+  if (glowstrIsLocalSignerMethod(m)) {
+    if (!isSafeRelayEventShape(signed)) throw new Error('Signer returned malformed event');
+    if (account && signed.pubkey !== account) throw new Error('Signer returned event for wrong pubkey');
+    if (!(await verifyEvent(signed))) throw new Error('Signer returned invalid event signature');
+  }
   if (epoch !== _glowstrSignerEpoch || account !== state.publicKey || m !== state.signerMethod) throw new Error('Signer changed during request');
   return signed;
 }
@@ -4709,41 +4479,6 @@ function generatePrivateKey() {
   }
 }
 
-// BOOT
-const bootMessages = [
-  '> GLOWSTR v5 — secure overhaul...',
-  '> Crypto: secp256k1 loaded',
-  '> Connecting to ' + DEFAULT_RELAYS.length + ' relays...',
-  '> Ready.',
-];
-
-async function runBootSequence() {
-  const log = document.getElementById('boot-log');
-  // Start connecting immediately during boot (don't wait)
-  preloadCrypto();
-  checkAmberCallback();
-  loadSavedState();
-  glowstrLoadFeedFilterPrefs();
-  loadBookmarks();
-  loadProfileCache();
-  const relayUrls = Object.keys(state.relays).length > 0 ? Object.keys(state.relays) : DEFAULT_RELAYS;
-  relayUrls.forEach(url => connectRelay(url));
-
-  for (let i = 0; i < bootMessages.length; i++) {
-    await sleep(40 + Math.random() * 60);
-    const line = document.createElement('div');
-    line.className = 'line';
-    const isLast = i === bootMessages.length - 1;
-    line.innerHTML = bootMessages[i] + (isLast ? '<span class="boot-cursor">█</span>' : '');
-    line.style.color = isLast ? '#FF6600' : '#e0d5c8';
-    log.appendChild(line);
-  }
-  await sleep(200);
-  document.getElementById('boot-screen').classList.add('hidden');
-  document.getElementById('app').classList.add('visible');
-  initApp();
-}
-
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 function initApp() {
@@ -4751,7 +4486,6 @@ function initApp() {
   updateUI();
   updateBookmarkCount();
   initPresence();
-  startXmrAutoRefresh();
   showActionLegendIfFirstVisit();
   setInterval(() => { if (!document.hidden) updateStats(); }, 5000);
   setInterval(() => {
@@ -4955,11 +4689,8 @@ function glowstrRestoreNativeLocalSigner(savedMethod='') {
 }
 function glowstrClearNativeLocalSigner() {
   try {
-    if (window.GlowstrAndroid &&
-        typeof window.GlowstrAndroid.clearRememberedLocalSigner === 'function') {
-      window.GlowstrAndroid.clearRememberedLocalSigner();
-    }
-  } catch(e) {}
+    return window.GlowstrAndroid.clearRememberedLocalSigner() === true;
+  } catch(e) { return false; }
 }
 function glowstrSignerReady() {
   const m = state.signerMethod;
@@ -5068,6 +4799,7 @@ function glowstrResetSigner(skipQr = false) {
   state.privateKey = null; state.nip46 = null; state.bunkerUrl = null;
   state.publicKey = null; state.signerMethod = null;
   state.amberPendingAction = null; state.amberPendingTimestamp = null;
+  glowstrSetLoginNotice('');
   glowstrRefreshAnonymousAccountUi();
   try { sessionStorage.removeItem(GLOWSTR_SESSION_SECRET_KEY); } catch(e) {}
   try { sessionStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY); } catch(e) {}
@@ -5100,6 +4832,11 @@ function glowstrRemoteSignerRecord() {
 
 function glowstrReconnectSigner() {
   const rememberedPubkey = state.publicKey;
+  if (glowstrIsRemoteSignerMethod(state.signerMethod)) {
+    if (glowstrResumeRemoteSigner()) showToast('Saved signer restored.');
+    else showToast('Saved pairing unavailable. Unlock this device and try again, or disconnect to pair again.');
+    return;
+  }
   glowstrResetSigner();
   state.privateKey = null;
   state.publicKey = null;
@@ -5125,8 +4862,7 @@ function glowstrReconnectSigner() {
   document.getElementById('stat-signer').textContent = 'NONE';
   glowstrSyncPersistUi();
 
-  const nsecSection = document.getElementById('section-nsec');
-  if (nsecSection) nsecSection.classList.add('open');
+  document.getElementById('section-nsec').open = true;
   showToast(rememberedPubkey
     ? 'Reconnect the signer for ' + rememberedPubkey.slice(0,8) + '… then Stay logged in will be re-seeded securely.'
     : 'Reconnect your signer.');
@@ -5150,9 +4886,13 @@ function loadSavedState() {
         if (/^[0-9a-f]{64}$/.test(pk)) state.following.add(pk);
       });
 
-      // External signers can be restored by method name alone. Local signers are
-      // restored only when the Android Keystore vault successfully returns their key.
-      if (saved.signerMethod && !glowstrIsLocalSignerMethod(saved.signerMethod) && !glowstrIsRemoteSignerMethod(saved.signerMethod)) {
+      // Preserve the selected remote signer even if the vault is temporarily locked.
+      if (glowstrIsRemoteSignerMethod(saved.signerMethod)) {
+        state.signerMethod = saved.signerMethod;
+        if (!glowstrRestoreRemoteSigner()) {
+          glowstrSetLoginNotice('Your account is remembered, but the signer pairing is unavailable.');
+        }
+      } else if (saved.signerMethod && !glowstrIsLocalSignerMethod(saved.signerMethod)) {
         state.signerMethod = saved.signerMethod;
       } else if (glowstrIsLocalSignerMethod(saved.signerMethod)) {
         glowstrRestoreNativeLocalSigner(saved.signerMethod);
@@ -5163,39 +4903,15 @@ function loadSavedState() {
       }
 
       // Migrate old insecure state: delete any raw nsec / bunker token / NIP-46 secret that older versions stored.
-      if (saved.privateKey || saved.nip46 || saved.bunkerUrl) {
+      const legacySecrets = saved.privateKey || saved.nip46 || saved.bunkerUrl;
+      if (legacySecrets) {
         console.warn('Glowstr removed legacy signing secrets from browser persistent storage.');
         try { localStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY); } catch(e) {}
         try { sessionStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY); } catch(e) {}
-        // Re-save only the safe public subset.
-        saveState();
       }
-    }
-
-    // Remote transports are account/method bound. Native persistence is encrypted;
-    // browsers use sessionStorage only and reconnect after the session ends.
-    if (saved && glowstrIsRemoteSignerMethod(saved.signerMethod) && state.publicKey) {
-      try {
-        const nativeRaw = state.persistKey ? window.GlowstrAndroid?.loadRememberedRemoteSigner?.(state.publicKey) : '';
-        const raw = nativeRaw || sessionStorage.getItem(GLOWSTR_SESSION_SECRET_KEY);
-        const record = raw ? JSON.parse(raw) : null, n = record?.nip46;
-        if (record?.publicKey === state.publicKey && record?.signerMethod === saved.signerMethod &&
-            n && ['clientPrivKey','clientPubKey','signerPubkey'].every(k => /^[0-9a-f]{64}$/.test(n[k] || '')) &&
-            Array.isArray(n.relays) && n.relays.length >= 1 && n.relays.length <= 5 &&
-            n.relays.every(r => glowstrSignerRelayUrl(r)) && n.relays.includes(n.relay)) {
-          state.privateKey = null;
-          state.nip46 = {...n, secret:null, enc:'nip44'};
-          state.signerMethod = record.signerMethod;
-        }
-      } catch(e) { console.warn('Remote signer restore failed; reconnect'); }
-    }
-
-    if (saved && state.persistKey && raw) {
-      try {
-        if (window.GlowstrAndroid && typeof window.GlowstrAndroid.saveRememberedPublicState === 'function') {
-          window.GlowstrAndroid.saveRememberedPublicState(raw);
-        }
-      } catch(e) {}
+      if ((legacySecrets || (state.persistKey && !stored.fromNative && window.GlowstrAndroid)) && !savePublicState()) {
+        glowstrSetLoginNotice('This device couldn’t save your login.');
+      }
     }
     glowstrSyncPersistUi();
     if (state.publicKey) showLoggedIn();
@@ -5205,101 +4921,98 @@ function loadSavedState() {
   } catch(e) { console.error('loadSavedState error:', e); }
 }
 
-function saveState() {
+function glowstrRestoreRemoteSigner() {
+  if (!glowstrIsRemoteSignerMethod(state.signerMethod) || !state.publicKey) return false;
+  let raw;
   try {
-    // IMPORTANT: this payload is intentionally secret-free.
-    const payload = JSON.stringify({
-      relays: Object.keys(state.relays),
-      publicKey: state.publicKey,
-      signerMethod: state.signerMethod,
-      following: [...state.following],
-      persist: !!state.persistKey,
-    });
-
-    if (state.persistKey) {
-      localStorage.setItem(GLOWSTR_PUBLIC_STATE_KEY, payload);
-      sessionStorage.setItem(GLOWSTR_PUBLIC_STATE_KEY, payload);
-      try {
-        if (window.GlowstrAndroid && typeof window.GlowstrAndroid.saveRememberedPublicState === 'function') {
-          window.GlowstrAndroid.saveRememberedPublicState(payload);
-        }
-      } catch(e) { console.warn('Native remembered-state save failed:', e); }
-    } else {
-      sessionStorage.setItem(GLOWSTR_PUBLIC_STATE_KEY, payload);
-      try { localStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY); } catch(e) {}
-      try {
-        if (window.GlowstrAndroid && typeof window.GlowstrAndroid.clearRememberedPublicState === 'function') {
-          window.GlowstrAndroid.clearRememberedPublicState();
-        }
-      } catch(e) {}
-    }
-
-    // Local nsec/generated signers are never written to WebView storage. When the
-    // Android "Stay logged in" option is on, only the native Keystore-backed vault
-    // receives the raw key. Switching to another signer clears stale local-key data.
-    if (state.persistKey && glowstrIsLocalSignerMethod(state.signerMethod) && state.privateKey) {
-      glowstrSaveNativeLocalSigner();
-    } else if (!state.persistKey ||
-               (state.signerMethod && !glowstrIsLocalSignerMethod(state.signerMethod))) {
-      glowstrClearNativeLocalSigner();
-    }
-
-    const remote = glowstrRemoteSignerRecord();
-    if (remote) {
-      const raw = JSON.stringify(remote);
-      sessionStorage.setItem(GLOWSTR_SESSION_SECRET_KEY, raw);
-      if (state.persistKey && window.GlowstrAndroid?.saveRememberedRemoteSigner) {
-        if (!window.GlowstrAndroid.saveRememberedRemoteSigner(raw)) {
-          showToast('Secure signer session storage failed; reconnect after restart');
-        }
-      } else { window.GlowstrAndroid?.clearRememberedRemoteSigner?.(); }
-    } else {
-      try { sessionStorage.removeItem(GLOWSTR_SESSION_SECRET_KEY); } catch(e) {}
-      try { window.GlowstrAndroid?.clearRememberedRemoteSigner?.(); } catch(e) {}
-    }
-
-    // Defense-in-depth cleanup for legacy versions.
-    try {
-      const check = localStorage.getItem(GLOWSTR_PUBLIC_STATE_KEY);
-      if (check && /\"privateKey\"|\"clientPrivKey\"|\"bunkerUrl\"/.test(check)) {
-        localStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY);
-        console.error('Blocked attempt to persist signing material.');
-      }
-    } catch(e) {}
-  } catch(e) { console.error('saveState error:', e); }
+    if (state.persistKey) raw = window.GlowstrAndroid?.loadRememberedRemoteSigner?.(state.publicKey);
+  } catch(e) {}
+  try {
+    const record = JSON.parse(raw || sessionStorage.getItem(GLOWSTR_SESSION_SECRET_KEY) || 'null');
+    const n = record?.nip46;
+    if (record?.publicKey !== state.publicKey || record?.signerMethod !== state.signerMethod ||
+        !n || !['clientPrivKey','clientPubKey','signerPubkey'].every(k => /^[0-9a-f]{64}$/.test(n[k] || '')) ||
+        !Array.isArray(n.relays) || n.relays.length < 1 || n.relays.length > 5 ||
+        !n.relays.every(glowstrSignerRelayUrl) || !n.relays.includes(n.relay)) return false;
+    state.privateKey = null;
+    state.nip46 = {...n, secret:null, enc:'nip44'};
+    return true;
+  } catch(e) { return false; }
 }
 
+function glowstrSetLoginNotice(message) {
+  const notice = document.getElementById('remembered-login-status');
+  notice.textContent = message;
+  notice.hidden = !message;
+}
 
-// Persist the already-secret-free public session before Android tears down the WebView.
+function glowstrResumeRemoteSigner() {
+  if (state.nip46 || !glowstrRestoreRemoteSigner()) return false;
+  glowstrSetLoginNotice('');
+  showLoggedIn();
+  return true;
+}
+
+function savePublicState() {
+  const payload = JSON.stringify({
+    relays: Object.keys(state.relays),
+    publicKey: state.publicKey,
+    signerMethod: state.signerMethod,
+    following: [...state.following],
+    persist: !!state.persistKey,
+  });
+  const android = window.GlowstrAndroid;
+  let saved = false;
+  if (android) try {
+    saved = (state.persistKey ? android.saveRememberedPublicState(payload) : android.clearRememberedPublicState()) === true;
+  } catch(e) {}
+  try {
+    if (state.persistKey) localStorage.setItem(GLOWSTR_PUBLIC_STATE_KEY, payload);
+    else localStorage.removeItem(GLOWSTR_PUBLIC_STATE_KEY);
+    if (!android) saved = true;
+  } catch(e) { if (!state.persistKey) saved = false; }
+  try { sessionStorage.setItem(GLOWSTR_PUBLIC_STATE_KEY, payload); } catch(e) {}
+  return saved;
+}
+
+function saveState() {
+  const publicSaved = savePublicState();
+  const android = window.GlowstrAndroid;
+  const remote = glowstrRemoteSignerRecord();
+  const raw = remote ? JSON.stringify(remote) : '';
+  let signerSaved = true;
+  if (android) try {
+    if (!state.persistKey) {
+      const localCleared = glowstrClearNativeLocalSigner();
+      signerSaved = android.clearRememberedRemoteSigner() === true && localCleared;
+    } else if (glowstrIsRemoteSignerMethod(state.signerMethod)) {
+      signerSaved = !!raw && android.saveRememberedRemoteSigner(raw) === true;
+    } else if (glowstrIsLocalSignerMethod(state.signerMethod)) {
+      signerSaved = glowstrSaveNativeLocalSigner();
+    }
+  } catch(e) { signerSaved = false; }
+  try {
+    if (raw) sessionStorage.setItem(GLOWSTR_SESSION_SECRET_KEY, raw);
+    else if (!glowstrIsRemoteSignerMethod(state.signerMethod)) sessionStorage.removeItem(GLOWSTR_SESSION_SECRET_KEY);
+  } catch(e) {}
+
+  const failure = publicSaved && signerSaved ? '' : state.persistKey
+    ? 'You’re logged in now, but this device couldn’t save your login.'
+    : 'This device couldn’t fully remove your saved login.';
+  glowstrSetLoginNotice(failure);
+  if (failure) showToast(failure);
+  return !failure;
+}
+
+// Retry a vault read after unlock; closing the WebView never changes saved credentials.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden' && state.persistKey && state.publicKey) {
-    try { saveState(); } catch(e) {}
-  }
-});
-window.addEventListener('pagehide', () => {
-  if (state.persistKey && state.publicKey) {
-    try { saveState(); } catch(e) {}
-  }
+  if (document.visibilityState === 'visible') glowstrResumeRemoteSigner();
 });
 
-// Toggle persistent login. Called from the checkbox in the login screen and the keys/identity panel.
 function setPersistKey(persist) {
   state.persistKey = !!persist;
-  saveState();
   glowstrSyncPersistUi();
-  if (persist) {
-    if (glowstrIsLocalSignerMethod(state.signerMethod) && state.privateKey) {
-      const secured = glowstrSaveNativeLocalSigner();
-      showToast(secured
-        ? '★ Stay logged in: ON — local signer protected by Android Keystore'
-        : 'Stay logged in enabled, but secure signer storage failed — reconnect after restart');
-    } else {
-      showToast('★ Stay logged in: ON — identity and signer selection will be restored');
-    }
-  } else {
-    glowstrClearNativeLocalSigner();
-    showToast('Stay logged in: OFF — remembered Android signer data cleared');
-  }
+  if (state.publicKey && saveState()) showToast('Stay logged in: ' + (persist ? 'ON' : 'OFF'));
 }
 
 // Common feed, contacts, NIP-17, and relay authentication permissions. Other
@@ -5391,7 +5104,7 @@ function loginWithAmber() {
 
   state.amberPendingAction = 'get_public_key';
   state.amberPendingTimestamp = Date.now();
-  saveState();
+  savePublicState();
 
   // NIP-55 spec example (verbatim):
   //   nostrsigner:?compressionType=none&returnType=signature&type=get_public_key&callbackUrl=https://example.com/?event=
@@ -5555,7 +5268,6 @@ async function connectBunker(bunkerUrl, options = {}) {
     if (!/^[0-9a-f]{64}$/.test(publicKey || '')) throw new Error('Signer returned an invalid account public key');
     if (options.expectedPublicKey && publicKey !== options.expectedPublicKey) throw new Error('Wrong FROSTR account: npub does not match');
     if (epoch !== _glowstrSignerEpoch) return false;
-    state.publicKey = publicKey;
     try {
       const switched = await nip46Request('switch_relays', [], 5000);
       if (epoch !== _glowstrSignerEpoch) return false;
@@ -5563,11 +5275,13 @@ async function connectBunker(bunkerUrl, options = {}) {
       if (safe.length && safe.every(Boolean)) { session.relays = safe; session.relay = safe[0]; }
     } catch(e) { /* optional method: retain the authenticated connection relay */ }
     if (epoch !== _glowstrSignerEpoch) return false;
+    state.publicKey = publicKey;
     state.bunkerUrl = null;
+    const saved = saveState();
     document.getElementById('amber-pwa-help')?.remove();
     document.getElementById('amber-bunker-modal')?.remove();
-    showLoggedIn(); saveState();
-    showToast('Connected to ' + label + ' as ' + publicKey.slice(0,12) + '…');
+    showLoggedIn();
+    if (saved) showToast('Connected to ' + label + ' as ' + publicKey.slice(0,12) + '…');
     return true;
   } catch(e) {
     if (epoch === _glowstrSignerEpoch) {
@@ -5781,7 +5495,7 @@ function signWithAmber(eventJson) {
   }
 
   // Save state so it survives the round-trip
-  saveState();
+  savePublicState();
 
   let amberOpened = false;
   const onVis = () => { if (document.hidden) amberOpened = true; };
@@ -5959,7 +5673,6 @@ async function loginWithKey() {
     hexKey = '';
     showLoggedIn();
     saveState();
-    if (state.persistKey) glowstrSaveNativeLocalSigner();
     showToast('Logged in! Pubkey: ' + pubkey.slice(0, 12) + '...');
   } catch(e) {
     showToast('Key error: ' + e.message);
@@ -5981,7 +5694,6 @@ async function generateKeys() {
     state.signerMethod = 'generated';
     showLoggedIn();
     saveState();
-    if (state.persistKey) glowstrSaveNativeLocalSigner();
     showToast('Keypair created! SAVE YOUR PRIVATE KEY NOW.');
   } catch(e) {
     showToast('Key generation error: ' + e.message);
@@ -6224,13 +5936,6 @@ async function glowstrCopyPrivateKey() {
   } catch(e) { showToast('Clipboard copy failed'); }
 }
 
-function toggleLoginSection(name) {
-  const section = document.getElementById('section-' + name);
-  const isOpen = section.classList.contains('open');
-  document.querySelectorAll('.login-section').forEach(s => s.classList.remove('open'));
-  if (!isOpen) section.classList.add('open');
-}
-
 // === TOR / ONION RELAYS ===
 const ONION_RELAYS = [
   'ws://oxtrdevav64z64yb7x6rjg4ntzqjhedm5b5zjqulugknhzr46ny2qbad.onion',
@@ -6387,7 +6092,7 @@ function connectRelay(url) {
       _connectionFailures = 0;
       if (_activeConnections <= 0) setLoading(false);
       renderRelayList(); updateRelayIndicator();
-      saveState();
+      savePublicState();
       // Claim up to two fast core relays, then route the active feed subscription
       // to the correct target(s). TOR and Selected Relay modes may deliberately
       // use a non-core relay; Following stays scoped to core relays + authors.
@@ -6428,11 +6133,16 @@ function connectRelay(url) {
             const note = pending?.event;
             if (note?.kind === 1 && note.pubkey === state.publicKey) {
               glowstrTrackEventRelay(evId, url);
-              if (!state.eventIds.has(evId) && !pending.confirming) {
-                pending.confirming = true;
+              if (!state.eventIds.has(evId)) {
                 const epoch = _glowstrSignerEpoch;
-                if (await verifyEvent(note) && epoch === _glowstrSignerEpoch) handleEvent(note, url);
+                pending.confirmation ??= verifyEvent(note).then(ok => {
+                  if (ok && epoch === _glowstrSignerEpoch) handleEvent(note, url);
+                });
+                await pending.confirmation;
               }
+            }
+            if (isGlowstrFirstParty && pending && _glowstrPendingPublishesV42.get(evId) === pending) {
+              _glowstrPendingPublishesV42.delete(evId);
             }
           }
           // Bubble up rejection of recent DMs to user (but skip known paid relays — silently filtered already)
@@ -6522,7 +6232,7 @@ function hideFeedEmpty() {
   if (ob) ob.style.display = 'none';
 }
 
-function disconnectRelay(url) { if (state.relays[url]?.ws) state.relays[url].ws.close(); delete state.relays[url]; renderRelayList(); updateRelayIndicator(); saveState(); }
+function disconnectRelay(url) { if (state.relays[url]?.ws) state.relays[url].ws.close(); delete state.relays[url]; renderRelayList(); updateRelayIndicator(); savePublicState(); }
 
 function addRelay() {
   const input = document.getElementById('relay-input');
@@ -8250,7 +7960,7 @@ async function toggleFollow(pubkey, btnEl) {
   glowstrInvalidateFeedSelection();
   glowstrRefreshCoreSubscriptions();
   rerenderFeed();
-  saveState(); // persist follows across refresh
+  savePublicState(); // persist follows across refresh
 
   // Publish updated kind 3 contact list
   await publishFollowList();
@@ -8460,7 +8170,7 @@ async function findTwitterFriends(inputVal, targetContainer) {
     btn.textContent = 'FOLLOW ALL ' + unfollowed.length + ' MATCHES';
     btn.onclick = () => {
       unfollowed.forEach(m => state.following.add(m.pubkey));
-      updateFollowingCount(); publishFollowList(); saveState();
+      updateFollowingCount(); publishFollowList(); savePublicState();
       showToast('Followed ' + unfollowed.length + ' people!');
       container.querySelectorAll('.follow-btn').forEach(b => { b.textContent = 'FOLLOWING'; b.classList.add('following'); });
       btn.textContent = 'ALL FOLLOWED \u2713'; btn.disabled = true; btn.style.opacity = '0.5';
@@ -8950,7 +8660,7 @@ function toggleStealthFollow(pubkey) {
     showToast('🥷 Stealth follow added — never published to relays');
   }
   saveStealthSet(stealth);
-  saveState();
+  savePublicState();
   if (typeof renderProfileView === 'function' && state.viewingPubkey === pubkey) {
     renderProfileView(pubkey, pubkey === state.publicKey);
   }
@@ -9802,6 +9512,7 @@ async function glowstrFetchExternalJson(url,{timeout=10000,maxBytes=1048576}={})
 }
 
 async function refreshXmrPanel() {
+  if (!glowstrCanLoadXmrMarket()) return;
   const now = Date.now();
   // Cache 60s to respect free API rate limits (50 calls/min)
   if (now - _xmrCache.lastFetch < 60000 && _xmrCache.data) {
@@ -9890,6 +9601,7 @@ function formatBigUsd(n) {
 }
 
 async function loadXmrChart(days) {
+  if (!glowstrCanLoadXmrMarket()) return;
   // Update active button
   document.querySelectorAll('.xmr-panel-actions button').forEach(b => {
     b.classList.toggle('active', b.dataset.range === String(days));
@@ -13518,10 +13230,11 @@ async function startQrLogin(options = {}) {
 
         if (epoch !== _glowstrSignerEpoch || !_qrLoginState?.active) return;
         state.privateKey = null;
-        showLoggedIn(); saveState(); requestProfile(userPubkey);
+        const saved = saveState();
+        showLoggedIn(); requestProfile(userPubkey);
         statusEl.textContent = '✓ Connected securely via NIP-46 as ' + userPubkey.slice(0, 12) + '...';
         statusEl.className = 'qr-login-status connected';
-        showToast('✓ NIP-46 connected (NIP-44 + anti-spoof secret verified)');
+        if (saved) showToast('✓ NIP-46 connected (NIP-44 + anti-spoof secret verified)');
 
         try { ws.send(JSON.stringify(['CLOSE', _qrLoginState.subId])); } catch(e) {}
         try { ws.close(); } catch(e) {}
@@ -13586,10 +13299,16 @@ async function nip46Sign(eventTemplate) {
 // SW: single-file build intentionally skips blob: service-worker registration.
 
 function enterGlowstr() {
-  document.getElementById('landing-page').classList.add('hidden');
-  const bootEl = document.getElementById('boot-screen');
-  bootEl.style.display = '';
-  setTimeout(runBootSequence, 300);
+  document.getElementById('landing-page').hidden = true;
+  document.getElementById('app').classList.add('visible');
+  checkAmberCallback();
+  loadSavedState();
+  glowstrLoadFeedFilterPrefs();
+  loadBookmarks();
+  loadProfileCache();
+  const relayUrls = Object.keys(state.relays);
+  (relayUrls.length ? relayUrls : DEFAULT_RELAYS).forEach(connectRelay);
+  initApp();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13599,18 +13318,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stored = glowstrGetSavedPublicStateRaw();
     const saved = stored.raw ? JSON.parse(stored.raw) : null;
     if (saved?.publicKey && /^[0-9a-f]{64}$/.test(saved.publicKey)) {
-      document.getElementById('landing-page').style.display = 'none';
-      document.getElementById('boot-screen').style.display = 'none';
-      document.getElementById('app').classList.add('visible');
-      preloadCrypto();
-      checkAmberCallback();
-      loadSavedState();
-      glowstrLoadFeedFilterPrefs();
-      loadBookmarks();
-      loadProfileCache();
-      const relayUrls = Object.keys(state.relays).length > 0 ? Object.keys(state.relays) : DEFAULT_RELAYS;
-      relayUrls.forEach(url => connectRelay(url));
-      initApp();
+      enterGlowstr();
       return;
     }
   } catch(e) { console.warn('Persistent login bootstrap failed:', e); }
@@ -13639,10 +13347,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 
-// GLOWSTR_MOBILE_V3_START — mobile shell + privacy controls
+// GLOWSTR_MOBILE_V3_START — mobile shell and market preferences
 const GLOWSTR_PRIVACY_DEFAULTS = Object.freeze({ stealthMode:false, marketData:true });
 let _glowstrMobileInitialized = false;
-let _glowstrOriginalStartXmrAutoRefresh = typeof startXmrAutoRefresh === 'function' ? startXmrAutoRefresh : null;
 
 function glowstrHardenRemoteImage(img){if(!img||img.tagName!=='IMG')return;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';const src=img.getAttribute('src')||'';if(/^https?:\/\//i.test(src)&&getGlowstrPrivacyPrefs().stealthMode){img.dataset.glowstrRemoteSrc=src;img.removeAttribute('src');}}
 function glowstrApplyStealthMediaState(){const on=getGlowstrPrivacyPrefs().stealthMode;document.querySelectorAll('img').forEach(img=>{if(on)glowstrHardenRemoteImage(img);else if(!img.getAttribute('src')&&img.dataset.glowstrRemoteSrc){img.src=img.dataset.glowstrRemoteSrc;delete img.dataset.glowstrRemoteSrc;glowstrHardenRemoteImage(img);}});}
@@ -13665,12 +13372,8 @@ function stopGlowstrXmrAutoRefresh() {
     }
   } catch(e) {}
 }
-if (_glowstrOriginalStartXmrAutoRefresh) {
-  startXmrAutoRefresh = function() {
-    const prefs = getGlowstrPrivacyPrefs();
-    if (prefs.stealthMode || !prefs.marketData) return;
-    return _glowstrOriginalStartXmrAutoRefresh();
-  };
+function glowstrCanLoadXmrMarket(prefs = getGlowstrPrivacyPrefs()) {
+  return !prefs.stealthMode && prefs.marketData && document.getElementById('view-wallet').classList.contains('active');
 }
 
 function setMobileSheetOpen(open) {
@@ -13708,51 +13411,6 @@ function closeMobileComposer() {
   if (glowstrUsesMobileShell()) box.style.display = 'none';
 }
 
-function renderPrivacyDashboard() {
-  const prefs = getGlowstrPrivacyPrefs();
-  const connected = Object.entries(state?.relays || {}).filter(([,r]) => r?.ws?.readyState === WebSocket.OPEN);
-  const tor = connected.filter(([url]) => /\.onion(?::|\/|$)/i.test(url));
-  const signerNames = {nip07:'NIP-07 EXTENSION','amber-nip55':'AMBER / NIP-55','amber-bunker':'AMBER / NIP-46','nip46':'NIP-46','nip46-qr':'NIP-46 QR','nsec':'LOCAL NSEC','generated':'LOCAL GENERATED'};
-  const signer = signerNames[state?.signerMethod] || (state?.publicKey ? 'PUBLIC KEY ONLY' : 'NOT LOGGED IN');
-  const key = state?.privateKey ? 'MEMORY ONLY' : 'NOT PRESENT';
-  const nip17 = document.getElementById('dm-nip17');
-  const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || '';
-  const cspCoreStrong = !!csp && !/unsafe-eval|script-src(?!-attr)[^;]*unsafe-inline/i.test(csp) && /script-src-attr\s+'none'/i.test(csp);
-  const cspLegacyAttrs = /script-src-attr[^;]*unsafe-inline/i.test(csp);
-  const set = (id, text, cls) => { const el=document.getElementById(id); if(el){ el.textContent=text; el.className='privacy-card-value' + (cls?' '+cls:''); } };
-  set('privacy-signer', signer, state?.publicKey ? 'good' : 'warn');
-  set('privacy-key', key, state?.privateKey ? 'warn' : 'good');
-  set('privacy-relays', connected.length + ' CONNECTED', connected.length ? 'good' : 'warn');
-  set('privacy-tor', tor.length + ' ONION', tor.length ? 'good' : 'warn');
-  set('privacy-dm', nip17 && nip17.checked ? 'NIP-17 / NIP-44' : 'LEGACY / CHECK SETTING', nip17 && nip17.checked ? 'good' : 'warn');
-  set('privacy-market', prefs.stealthMode ? 'BLOCKED BY STEALTH' : (prefs.marketData ? 'XMR TAB ONLY' : 'DISABLED'), prefs.stealthMode || !prefs.marketData ? 'good' : 'warn');
-  const ctx = GLOWSTR_CLIENT_CONTEXT || applyGlowstrClientContext();
-  set('privacy-client-context', (ctx.device + ' · ' + ctx.displayMode + ' · ' + ctx.platform).toUpperCase(), ctx.device === 'desktop' || ctx.device === 'mobile' || ctx.device === 'tablet' ? 'good' : 'warn');
-  const cspLabel = !csp ? 'NO META CSP' : (!cspCoreStrong ? 'REVIEW POLICY' : (cspLegacyAttrs ? 'HASHED CORE · LEGACY HANDLERS' : 'STRICT SCRIPT POLICY'));
-  set('privacy-csp', cspLabel, cspCoreStrong && !cspLegacyAttrs ? 'good' : 'warn');
-  const s=document.getElementById('privacy-stealth-toggle'); if(s) s.setAttribute('aria-checked', prefs.stealthMode?'true':'false');
-  const m=document.getElementById('privacy-market-toggle'); if(m) m.setAttribute('aria-checked', prefs.marketData?'true':'false');
-}
-function toggleGlowstrStealthMode() {
-  const prefs = getGlowstrPrivacyPrefs();
-  prefs.stealthMode = !prefs.stealthMode;
-  if (prefs.stealthMode) stopGlowstrXmrAutoRefresh();
-  saveGlowstrPrivacyPrefs(prefs);
-  document.documentElement.classList.toggle('glowstr-stealth', prefs.stealthMode);
-  glowstrApplyStealthMediaState();
-  renderPrivacyDashboard();
-  showToast(prefs.stealthMode ? '🥷 Stealth Mode enabled' : 'Stealth Mode disabled');
-}
-function toggleGlowstrMarketData() {
-  const prefs = getGlowstrPrivacyPrefs();
-  prefs.marketData = !prefs.marketData;
-  if (!prefs.marketData) stopGlowstrXmrAutoRefresh();
-  saveGlowstrPrivacyPrefs(prefs);
-  renderPrivacyDashboard();
-  if (prefs.marketData && !prefs.stealthMode && document.getElementById('view-wallet')?.classList.contains('active')) {
-    _glowstrOriginalStartXmrAutoRefresh?.();
-  }
-}
 function disconnectGlowstrClearnetRelays() {
   let count=0;
   Object.entries(state?.relays || {}).forEach(([url,r]) => {
@@ -13760,31 +13418,6 @@ function disconnectGlowstrClearnetRelays() {
     try { if (r?.ws && (r.ws.readyState===WebSocket.OPEN || r.ws.readyState===WebSocket.CONNECTING)) { r.ws.close(1000,'User privacy action'); count++; } } catch(e) {}
   });
   showToast('Disconnected ' + count + ' clearnet relay' + (count===1?'':'s'));
-  setTimeout(renderPrivacyDashboard,250);
-}
-async function checkGlowstrSecurityHeaders() {
-  const out = document.getElementById('security-header-results');
-  if (!out) return;
-  out.style.display='block'; out.textContent='Checking same-origin response headers…';
-  try {
-    const res = await fetch(location.href.split('#')[0], {method:'HEAD', credentials:'same-origin', cache:'no-store', redirect:'error', referrerPolicy:'no-referrer'});
-    const checks = [
-      ['Content-Security-Policy', v => /frame-ancestors\s+'none'/i.test(v) && !/unsafe-eval/i.test(v)],
-      ['Strict-Transport-Security', v => /max-age\s*=\s*\d+/i.test(v)],
-      ['X-Content-Type-Options', v => /nosniff/i.test(v)],
-      ['Referrer-Policy', v => /no-referrer/i.test(v)],
-      ['Permissions-Policy', v => !!v],
-      ['X-Frame-Options', v => /deny|sameorigin/i.test(v)],
-    ];
-    out.innerHTML='';
-    checks.forEach(([name,test]) => {
-      const value=res.headers.get(name)||''; const ok=test(value);
-      const row=document.createElement('div'); row.className='security-header-row';
-      const left=document.createElement('span'); left.textContent=name;
-      const right=document.createElement('span'); right.className=ok?'security-pass':'security-warn'; right.textContent=ok?'✓ PASS':'⚠ MISSING / WEAK';
-      row.append(left,right); out.appendChild(row);
-    });
-  } catch(e) { out.textContent='Header check unavailable from this launch mode. Test after serving Glowstr over HTTPS.'; }
 }
 
 function initGlowstrMobileV3() {
@@ -13792,8 +13425,26 @@ function initGlowstrMobileV3() {
   _glowstrMobileInitialized=true;
   applyGlowstrClientContext();
   const prefs=getGlowstrPrivacyPrefs();
-  document.documentElement.classList.toggle('glowstr-stealth', prefs.stealthMode);
-  glowstrApplyStealthMediaState();
+  const stealth = document.getElementById('stealth-mode');
+  const market = document.getElementById('xmr-market-data');
+  stealth.checked = prefs.stealthMode;
+  market.checked = prefs.marketData;
+  const applyPrivacyPrefs = () => {
+    market.disabled = prefs.stealthMode;
+    document.getElementById('xmr-market-panel').hidden = prefs.stealthMode || !prefs.marketData;
+    glowstrApplyStealthMediaState();
+    if (glowstrCanLoadXmrMarket(prefs)) startXmrAutoRefresh();
+    else stopGlowstrXmrAutoRefresh();
+  };
+  const updatePrivacyPrefs = () => {
+    prefs.stealthMode = stealth.checked;
+    prefs.marketData = market.checked;
+    saveGlowstrPrivacyPrefs(prefs);
+    applyPrivacyPrefs();
+  };
+  stealth.addEventListener('change', updatePrivacyPrefs);
+  market.addEventListener('change', updatePrivacyPrefs);
+  applyPrivacyPrefs();
   document.querySelectorAll('[data-mobile-view]').forEach(btn => btn.addEventListener('click', () => {
     if (btn.dataset.mobileView === 'profile') viewMyProfile();
     else switchView(btn.dataset.mobileView);
@@ -13802,13 +13453,10 @@ function initGlowstrMobileV3() {
   document.querySelector('[data-mobile-action="more"]')?.addEventListener('click', () => setMobileSheetOpen(true));
   document.getElementById('mobile-more-backdrop')?.addEventListener('click', () => setMobileSheetOpen(false));
   document.getElementById('mobile-compose-close')?.addEventListener('click', closeMobileComposer);
-  document.getElementById('privacy-stealth-toggle')?.addEventListener('click', toggleGlowstrStealthMode);
-  document.getElementById('privacy-market-toggle')?.addEventListener('click', toggleGlowstrMarketData);
-  document.getElementById('privacy-check-headers')?.addEventListener('click', checkGlowstrSecurityHeaders);
-  document.getElementById('privacy-disconnect-clearnet')?.addEventListener('click', disconnectGlowstrClearnetRelays);
+  document.getElementById('disconnect-clearnet-relays').addEventListener('click', disconnectGlowstrClearnetRelays);
   document.addEventListener('keydown', e => { if(e.key==='Escape'){ setMobileSheetOpen(false); closeMobileComposer(); } });
   let contextResizeTimer = null;
-  window.addEventListener('resize', () => { clearTimeout(contextResizeTimer); contextResizeTimer = setTimeout(() => { applyGlowstrClientContext(); if (document.getElementById('view-privacy')?.classList.contains('active')) renderPrivacyDashboard(); }, 180); }, {passive:true});
+  window.addEventListener('resize', () => { clearTimeout(contextResizeTimer); contextResizeTimer = setTimeout(applyGlowstrClientContext, 180); }, {passive:true});
   syncMobileNav(document.querySelector('.view.active')?.id?.replace('view-','') || 'feed');
 }
 
@@ -13817,18 +13465,14 @@ switchView = function(name) {
   _glowstrSwitchViewMobileV3(name);
   syncMobileNav(name);
   setMobileSheetOpen(false);
-  if (name === 'privacy') renderPrivacyDashboard();
-  const prefs=getGlowstrPrivacyPrefs();
-  if (name === 'wallet' && prefs.marketData && !prefs.stealthMode) _glowstrOriginalStartXmrAutoRefresh?.();
-  if (name !== 'wallet') stopGlowstrXmrAutoRefresh();
+  if (glowstrCanLoadXmrMarket()) startXmrAutoRefresh();
+  else stopGlowstrXmrAutoRefresh();
 };
 
 const _glowstrInitAppMobileV3 = initApp;
 initApp = function() {
   _glowstrInitAppMobileV3();
   initGlowstrMobileV3();
-  // Privacy-first: market data is not a startup dependency. It begins only in XMR view.
-  stopGlowstrXmrAutoRefresh();
 };
 
 // GLOWSTR_MOBILE_V3_END
@@ -13862,7 +13506,6 @@ function glowstrHandleRelayFrameV42(ws,data){
   if(!Array.isArray(data))return;
   if(data[0]==='AUTH' && typeof data[1]==='string'){ glowstrAuthenticateV42(ws,data[1]); return; }
   if(data[0]==='OK' && data[1]===ws._glowstrAuthEventV42){ if(data[2]===true){ws._glowstrAuthedV42=true;glowstrSetMembershipV42('NIP-42 AUTHENTICATED');glowstrRetryPendingV42(ws);} else glowstrSetMembershipV42('AUTH REJECTED'); return; }
-  if(data[0]==='OK' && data[2]===true && _glowstrPendingPublishesV42.has(data[1])) _glowstrPendingPublishesV42.delete(data[1]);
   const reason=(data[0]==='OK'&&data[2]===false?data[3]:data[0]==='CLOSED'?data[2]:'')||'';
   if(typeof reason==='string' && (reason.startsWith('restricted:') || /paid|payment|member/i.test(reason))) glowstrSetMembershipV42('XMR MEMBERSHIP REQUIRED');
 }
@@ -13971,10 +13614,9 @@ function glowstrHandleDynamicAction(event) {
   switch (a) {
     case 'remove-id': document.getElementById(el.dataset.targetId || '')?.remove(); break;
     case 'remove-fixed-parent': el.closest('div[style*="fixed"]')?.remove(); break;
-    case 'remove-fixed-show-nip46': el.closest('div[style*="fixed"]')?.remove(); showNip46QR(); break;
-    case 'remove-fixed-nsec': el.closest('div[style*="fixed"]')?.remove(); toggleLoginSection('nsec'); break;
+    case 'remove-fixed-show-nip46': el.closest('div[style*="fixed"]')?.remove(); switchView('keys'); document.getElementById('section-qrlogin').open = true; startQrLogin(); break;
+    case 'remove-fixed-nsec': el.closest('div[style*="fixed"]')?.remove(); switchView('keys'); document.getElementById('section-nsec').open = true; break;
     case 'remove-parent': el.parentElement?.remove(); break;
-    case 'frostr-toggle': document.getElementById('section-frostr').classList.toggle('open'); break;
     case 'frostr-connect': connectFrostr(); break;
     case 'copy-self': copyToClipboard(el.textContent); break;
     case 'qr-login-cancel': stopQrLogin(); break;
@@ -14162,18 +13804,13 @@ function glowstrBindStaticEvents(){
   { const el=document.querySelector('[data-glow-click="h0094"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ startDmConvo() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0095"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ sendDm() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-change="h0096"]'); if(el) el.addEventListener('change', function(event){ const r=(function(event){ setPersistKey(this.checked) }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
-  { const el=document.querySelector('[data-glow-click="h0097"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ toggleLoginSection('amber') }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0098"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ loginWithAmber() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0099"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ loginWithAmberBunker() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
-  { const el=document.querySelector('[data-glow-click="h0100"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ toggleLoginSection('qrlogin') }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0101"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ startQrLogin() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0102"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ copyToClipboard(this.textContent) }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0103"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ stopQrLogin() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
-  { const el=document.querySelector('[data-glow-click="h0104"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ toggleLoginSection('nip07') }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0105"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ loginWithExtension() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
-  { const el=document.querySelector('[data-glow-click="h0106"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ toggleLoginSection('nsec') }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0107"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ loginWithKey() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
-  { const el=document.querySelector('[data-glow-click="h0108"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ toggleLoginSection('generate') }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0109"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ generateKeys() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0110"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ copyToClipboard(this.textContent) }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
   { const el=document.querySelector('[data-glow-click="h0111"]'); if(el) el.addEventListener('click', function(event){ const r=(function(event){ togglePrivKeyBlur() }).call(this,event); if(r===false){event.preventDefault();event.stopPropagation();} }); }
@@ -14345,10 +13982,11 @@ function glowstrEventMuted(ev){
   glowstrInitFeedFilterState();
   if(!ev)return true;
   if(state.localMutedPubkeys.has(ev.pubkey)||state.networkMutedPubkeys.has(ev.pubkey)||state.networkMutedEvents.has(ev.id))return true;
-  const text=String(ev.content||'').toLowerCase();
-  for(const word of state.networkMutedWords){if(word&&text.includes(word))return true;}
-  const tags=(ev.tags||[]).filter(t=>t?.[0]==='t'&&t?.[1]).map(t=>String(t[1]).toLowerCase());
-  for(const tag of state.networkMutedTags){if(tags.includes(tag))return true;}
+  if(state.networkMutedWords.size){
+    const text=String(ev.content||'').toLowerCase();
+    for(const word of state.networkMutedWords){if(word&&text.includes(word))return true;}
+  }
+  if(state.networkMutedTags.size && (ev.tags||[]).some(t=>t?.[0]==='t'&&t[1]&&state.networkMutedTags.has(String(t[1]).toLowerCase())))return true;
   return false;
 }
 function glowstrLooksLowValueNoise(ev,strict=false){
@@ -14384,6 +14022,7 @@ function glowstrFeedVisibleEvent(ev){
   }
   return true;
 }
+const _glowstrNoteDedupeKeys = new WeakMap();
 function glowstrSelectVisibleFeedEvents(){
   glowstrInitFeedFilterState();
   const key=[state._feedFilterRevision||0,state.eventCount,state.events.length,state.feedMode,state.feedNoiseLevel,state.following.size,state.localMutedPubkeys.size,state.networkMutedPubkeys.size].join('|');
@@ -14393,18 +14032,23 @@ function glowstrSelectVisibleFeedEvents(){
   let hidden=0;
   const level=state.feedNoiseLevel;
   const discovery=['global','monero','tor','relay'].includes(state.feedMode);
-  const defaultCap=level==='quiet'?2:(level==='balanced'?(discovery?4:8):Infinity);
+  const defaultCap=level==='quiet'?2:discovery?4:8;
   for(const ev of modeEvents){
     if(!glowstrFeedVisibleEvent(ev)){hidden++;continue;}
+    if(level==='all'){out.push(ev);continue;}
     const trusted=ev.pubkey===state.publicKey||state.following.has(ev.pubkey);
     const cap=trusted?Infinity:defaultCap;
     const n=perAuthor.get(ev.pubkey)||0;
     if(n>=cap){hidden++;continue;}
-    const normalized=String(ev.content||'').toLowerCase().replace(/https?:\/\/\S+/g,'<url>').replace(/\s+/g,' ').trim().slice(0,500);
-    const contentKey=ev.pubkey+'|'+normalized;
-    if(level!=='all'&&normalized.length>16&&seenContent.has(contentKey)){hidden++;continue;}
+    let contentKey=_glowstrNoteDedupeKeys.get(ev);
+    if(contentKey===undefined){
+      const normalized=String(ev.content||'').toLowerCase().replace(/https?:\/\/\S+/g,'<url>').replace(/\s+/g,' ').trim().slice(0,500);
+      contentKey=normalized.length>16?ev.pubkey+'|'+normalized:'';
+      _glowstrNoteDedupeKeys.set(ev,contentKey);
+    }
+    if(contentKey&&seenContent.has(contentKey)){hidden++;continue;}
     perAuthor.set(ev.pubkey,n+1);
-    if(normalized.length>16)seenContent.add(contentKey);
+    if(contentKey)seenContent.add(contentKey);
     out.push(ev);
   }
   state.feedHiddenCount=hidden;

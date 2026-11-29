@@ -10,15 +10,15 @@ not an in-app Shamir backup generator.
 1. Set up a FROSTR group outside Glowstr, for example 2 of 3. Keep shares on
    separate signer devices, with an offline backup and a copy of the group package.
    Do not put enough shares to meet the threshold on the client device.
-2. Set up [Igloo Server](https://github.com/FROSTR-ORG/igloo-server) with one share,
-   enable its NIP-46 service, and bring another group signer online. Use an Igloo
+2. If using [Igloo Server](https://github.com/FROSTR-ORG/igloo-server), set it up
+   with one share, enable NIP-46, and bring another group signer online. Use an Igloo
    release with NIP-46 `connect`, `get_public_key`, `sign_event`, and NIP-44 support.
-3. In Glowstr's Identity Vault, open **FROSTR THRESHOLD SIGNER**, enter the group's
-   account npub, leave the bunker URL blank, and press **CONNECT FROSTR**. Igloo
-   Server does not issue `bunker://` URLs: copy the `nostrconnect://` link Glowstr
-   shows (relay `wss://relay.primal.net`) into Igloo's NIP-46 **Connect** box, or
-   scan its QR. Signers that do issue a `bunker://` URL can paste it instead. The
-   signer's transport key can differ from the account npub.
+3. In Glowstr, open **Keys / Signer → Frost Fed Bunker / FROSTR** and enter the
+   group's account npub. With Frost Fed Bunker, paste its `bunker://` link and
+   press **Connect FROSTR**. With Igloo Server, leave the link blank and press the same button. Copy
+   Glowstr's `nostrconnect://` link (relay `wss://relay.primal.net`) into
+   Igloo's NIP-46 **Connect** box, or scan its QR. The signer's transport key can
+   differ from the account npub.
 4. Igloo acknowledges with Glowstr's one-time secret. Glowstr then checks the returned
    account against your npub. Igloo auto-approves `get_public_key` and NIP-44 from the
    link's permissions; each `sign_event` waits for approval in Igloo.
@@ -54,6 +54,12 @@ and connection metadata with an Android Keystore key. The record is bound to the
 account and signer method. Browser clients keep transport material in session
 storage and reconnect after their browser session ends. Connection secrets are
 removed after the handshake; account keys and shares are never stored by this mode.
+
+Swiping Glowstr away does not disconnect the account. If the Bunker is offline,
+Glowstr still opens the remembered account and uses the same pairing when it can
+reach the signer again. If Android cannot read the pairing, switching back to
+Glowstr after unlocking retries the read without deleting the pairing. If saving
+fails, **Keys / Signer** shows a warning; the current connection remains usable.
 
 Logout immediately deletes local session records, cancels pending operations, and
 attempts NIP-46 `logout`. If the signer is offline or does not support revocation,

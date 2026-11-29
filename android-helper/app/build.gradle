@@ -10,8 +10,8 @@ android {
         applicationId 'org.glowstr.meshbridge'
         minSdk 29
         targetSdk 36
-        versionCode 35
-        versionName '0.3.23'
+        versionCode 36
+        versionName '0.3.24'
     }
 
     // Owner-held signing key lives in offline Qubes only. Release artifacts
@@ -94,8 +94,8 @@ def syncGlowstrAsset = tasks.register('syncGlowstrAsset', Copy) {
   </div>
 </div>
 '''
-        if (!text.contains('<div id="boot-screen"')) throw new GradleException('Could not locate QR modal insertion point')
-        text = text.replace('<div id="boot-screen"', qrModal + '\n<div id="boot-screen"')
+        if (!text.contains('<div class="toast" id="toast"></div>')) throw new GradleException('Could not locate QR modal insertion point')
+        text = text.replace('<div class="toast" id="toast"></div>', qrModal + '\n<div class="toast" id="toast"></div>')
 
         def oldNotificationTail = '''  if (state.notifications.length > 200) state.notifications.length = 200;
   if (!state.profiles[actorPubkey]) requestProfile(actorPubkey);'''

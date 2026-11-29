@@ -70,6 +70,32 @@ function input() { return {files:[{name:'photo.jpg'}], value:'selected'}; }
   await vm.runInContext('glowstrUploadComposeMedia(input)', context);
   assert.equal(elements.get('compose-input').value, 'Keep my draft\nhttps://images.example/photo.jpg\n');
   console.log('PASS account-switch upload isolation and successful attachment insertion');
+
+  const marketCalls = [];
+  const marketContext = vm.createContext({
+    prefs: {}, walletActive: false, GLOWSTR_PRIVACY_DEFAULTS: {stealthMode:false, marketData:true},
+    localStorage: {getItem: () => JSON.stringify(marketContext.prefs)},
+    document: {getElementById: () => ({classList:{contains: () => marketContext.walletActive}}), querySelectorAll: () => []},
+    _xmrCache: {data:null, chart:{}, lastFetch:0}, renderXmrData(){}, drawXmrChart(){},
+    glowstrFetchExternalJson: async url => { marketCalls.push(url); return {market_data:{}, prices:[[1, 150]]}; }
+  });
+  vm.runInContext(section('function getGlowstrPrivacyPrefs(', 'function saveGlowstrPrivacyPrefs(') +
+    section('function glowstrCanLoadXmrMarket(', 'function setMobileSheetOpen(') +
+    section('async function refreshXmrPanel(', 'function renderXmrData(') +
+    section('async function loadXmrChart(', 'function drawXmrChartEmpty('), marketContext);
+  const requestMarket = () => vm.runInContext('Promise.all([refreshXmrPanel(), loadXmrChart(1)])', marketContext);
+  await requestMarket();
+  marketContext.walletActive = true;
+  for (const prefs of [{marketData:false}, {stealthMode:true}]) {
+    marketContext.prefs = prefs;
+    await requestMarket();
+  }
+  assert.deepEqual(marketCalls, []);
+  marketContext.prefs = {};
+  await requestMarket();
+  assert.equal(marketCalls.length, 2);
+  console.log('PASS price and chart requests require an open XMR view and enabled market data');
+
   const invoiceAddress='8'+'A'.repeat(94);
   const validInvoice={id:'invoice_12345678901234567890',token:'token_12345678901234567890',
     address:invoiceAddress,amount_atomic:'10000000000',

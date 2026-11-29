@@ -13,7 +13,11 @@ function section(from,to) {
 }
 function storage() {
   const map=new Map();
-  return {getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k),clear:()=>map.clear(),map};
+  return {
+    getItem:k=>map.get(k)||null,
+    setItem(k,v){if(this.failWrites) throw new Error('WebView storage unavailable'); map.set(k,String(v));},
+    removeItem:k=>map.delete(k),clear:()=>map.clear(),map
+  };
 }
 const elements=new Map();
 const element=id=>{
@@ -21,34 +25,38 @@ const element=id=>{
   return elements.get(id);
 };
 const localStorage=storage(), sessionStorage=storage();
+const documentEvents=new Map(), toasts=[];
 const nativeRecords=new Map();
 const native={
   loadRememberedPublicState:()=>nativeRecords.get('public')||'',
-  saveRememberedPublicState:raw=>{nativeRecords.set('public',raw);return true;},
-  clearRememberedPublicState:()=>nativeRecords.delete('public'),
-  loadRememberedRemoteSigner:pub=>{const raw=nativeRecords.get('remote');return raw&&JSON.parse(raw).publicKey===pub?raw:'';},
-  saveRememberedRemoteSigner:raw=>{nativeRecords.set('remote',raw);return true;},
-  clearRememberedRemoteSigner:()=>nativeRecords.delete('remote'),
-  clearRememberedLocalSigner:()=>nativeRecords.delete('local'),
+  saveRememberedPublicState:raw=>{if(native.failPublicWrite)return false; nativeRecords.set('public',raw);return true;},
+  clearRememberedPublicState:()=>{nativeRecords.delete('public');return true;},
+  loadRememberedRemoteSigner:pub=>{
+    const raw=nativeRecords.get('remote');
+    return !native.locked && raw && JSON.parse(raw).publicKey===pub?raw:'';
+  },
+  saveRememberedRemoteSigner:raw=>{if(native.failRemoteWrite)return false; nativeRecords.set('remote',raw);return true;},
+  clearRememberedRemoteSigner:()=>{nativeRecords.delete('remote');return true;},
+  clearRememberedLocalSigner:()=>{nativeRecords.delete('local');return true;},
 };
 const c=vm.createContext({crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array,console,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,btoa,atob,
-  localStorage,sessionStorage, window:{GlowstrAndroid:native,addEventListener(){}}, document:{getElementById:element,addEventListener(){},visibilityState:'visible'},
+  localStorage,sessionStorage, window:{GlowstrAndroid:native,addEventListener(){}},
+  document:{getElementById:element,addEventListener:(type,fn)=>documentEvents.set(type,fn),visibilityState:'visible'},
   location:{protocol:'https:',origin:'https://test.invalid',pathname:'/'},
-  showToast:()=>{},showLoggedIn:()=>{},glowstrMaskPrivateKeyDisplay:()=>{},glowstrSyncPersistUi:()=>{},
+  showToast:message=>toasts.push(message),showLoggedIn:()=>{},glowstrMaskPrivateKeyDisplay:()=>{},glowstrSyncPersistUi:()=>{},
   updateProfilesInFeed:()=>{},glowstrTrackEventRelay:()=>{},detectGlowstrClientContext:()=>({deviceClass:'desktop'}),
   generateQrSvg:()=>'',requestProfile:()=>{},switchView:()=>{}
 });
 vm.runInContext(`let state={profiles:{},publicKey:null,privateKey:null,signerMethod:null,nip46:null,persistKey:true,following:new Set(),relays:{}};`,c);
 vm.runInContext(section('function hexToBytes(', '// Bech32 decoder'),c);
-vm.runInContext(section('function generatePrivateKey(', '// BOOT'),c);
+vm.runInContext(section('function generatePrivateKey(', 'function sleep('),c);
 vm.runInContext(section('async function computeSharedSecret(', '// DM UI'),c);
 vm.runInContext(section('function safeMeta(', 'function linkifyContent('),c);
 vm.runInContext(section('function handleEvent(', 'function updateFollowingCount('),c);
 vm.runInContext(section('const GLOWSTR_NIP05_CACHE', 'function buildProfileCard('),c);
 vm.runInContext(section('const GLOWSTR_PUBLIC_STATE_KEY', 'function glowstrSyncPersistUi('),c);
 vm.runInContext(section('function glowstrIsLocalSignerMethod(', 'function glowstrNativeSignerVaultAvailable('),c);
-vm.runInContext(section('function glowstrClearNativeLocalSigner(', 'function glowstrReconnectSigner('),c);
-vm.runInContext(section('function loadSavedState(', '// Persist the already-secret-free public session'),c);
+vm.runInContext(section('function glowstrClearNativeLocalSigner(', 'const NIP46_REQUESTED_PERMS'),c);
 vm.runInContext(section('const NIP46_REQUESTED_PERMS', '// === CLIENT CONTEXT'),c);
 vm.runInContext(section('async function connectBunker(', '// Manual paste fallback:'),c);
 vm.runInContext(section('async function nip44EncryptUniversal(', 'function randomPastTimestamp('),c);
@@ -59,6 +67,9 @@ vm.runInContext(section('function logout()', 'function glowstrMaskPrivateKeyDisp
 vm.runInContext(section('function glowstrReplaceSubscription(', 'function glowstrChunkPubkeys('),c);
 vm.runInContext(section('const GLOWSTR_CORE_RELAY_TARGET', 'function glowstrClaimCoreRelay('),c);
 vm.runInContext(section('function glowstrRefreshActivitySubscriptions(', 'function logout('),c);
+vm.runInContext(section('let _activeConnections = 0;', 'function checkAllConnectionsFailed('),c);
+vm.runInContext(section('const GLOWSTR_RELAY_V42', 'function glowstrAttachFirstPartyV42('),c);
+vm.runInContext(section('const GLOWSTR_FEED_FILTER_KEY', 'function glowstrUpdateFeedFilterUi('),c);
 c._walletCapabilityState=null;
 const run=code=>vm.runInContext(code.includes('await ') ? '(async()=>{return '+code+';})()' : code,c);
 let passed=0;
@@ -83,7 +94,9 @@ async function testRespond(ws, request) {
   else if(payload.method==='sign_event') {
     const tpl=JSON.parse(payload.params[0]);
     if(testMode==='changed-template') tpl.content='Unexpected signer content';
-    result=JSON.stringify(await signNostrEvent(tpl,testAccountSecret));
+    const signed = await signNostrEvent(tpl,testAccountSecret);
+    if(testMode==='invalid-signature') signed.sig='0'.repeat(128);
+    result=JSON.stringify(signed);
   } else if(payload.method==='nip44_encrypt') result=await nip44Encrypt(payload.params[1],testAccountSecret,payload.params[0]);
   else if(payload.method==='nip44_decrypt') result=await nip44Decrypt(payload.params[1],testAccountSecret,payload.params[0]);
   else error='Unsupported method';
@@ -127,6 +140,21 @@ c.WebSocket=FakeSocket;
     if(!(await glowstrVerifyAndCache(genuine))) throw new Error('Valid event poisoned');
   })()`);
   pass('all event bodies and signatures verified; rejected IDs cannot poison valid events');
+  run(`(()=>{
+    const first={id:'first',pubkey:'a'.repeat(64),tags:[],content:'Long ordinary note with link https://a.test'};
+    const duplicate={...first,id:'second',content:'Long ordinary note with link https://b.test'};
+    state.events=[first,duplicate];
+    state.feedMode='following';state.following.add(first.pubkey);
+  })()`);
+  c.glowstrFeedMatches=()=>true;
+  assert.deepEqual(Array.from(run('glowstrSelectVisibleFeedEvents().map(e=>e.id)')),['first']);
+  run(`state.feedNoiseLevel='all'`);
+  assert.deepEqual(Array.from(run('glowstrSelectVisibleFeedEvents().map(e=>e.id)')),['first','second']);
+  run(`state.networkMutedWords.add('ordinary'); glowstrInvalidateFeedSelection()`);
+  assert.equal(run('glowstrSelectVisibleFeedEvents().length'),0);
+  run(`state.events=[]; state.following.clear(); state.networkMutedWords.clear(); state.feedNoiseLevel='balanced'; glowstrInvalidateFeedSelection()`);
+  pass('feed keeps duplicate suppression and honors mutes even on All');
+
   await run(`(async()=>{
     state.privateKey=testAccountSecret;state.publicKey=await derivePublicKey(testAccountSecret);state.signerMethod='frostr';state.nip46=null;
     if(canSignInline()) throw new Error('FROSTR silently enables local signing');
@@ -137,17 +165,23 @@ c.WebSocket=FakeSocket;
   const account=await run('derivePublicKey(testAccountSecret)'),signer=await run('derivePublicKey(testSignerSecret)');
   c.url=`bunker://${signer}?relay=wss%3A%2F%2Frelay.test.invalid&secret=one-time-test`;
   c.account=account;
+  localStorage.failWrites=sessionStorage.failWrites=true;
   assert.equal(await run(`connectBunker(url,{method:'frostr',expectedPublicKey:account})`),true);
+  localStorage.failWrites=sessionStorage.failWrites=false;
   assert.equal(run('state.privateKey'),null);
   assert.equal(run('state.signerMethod'),'frostr');
-  assert(!localStorage.getItem('glowstr_state').includes('clientPrivKey'));
+  assert.equal(JSON.parse(nativeRecords.get('public')).publicKey,account);
+  assert(!nativeRecords.get('public').includes('clientPrivKey'));
+  assert.equal(localStorage.getItem('glowstr_state'),null);
+  assert.equal(sessionStorage.getItem('glowstr_session_secrets_v2'),null);
+  assert.equal(element('remembered-login-status').hidden,true);
   const record=JSON.parse(nativeRecords.get('remote'));
   assert.equal(record.publicKey,account);assert.equal(record.nip46.secret,undefined);
   assert(!JSON.stringify(record).includes('one-time-test'));
   const requestedPerms=run('NIP46_REQUESTED_PERMS').split(',');
   assert(requestedPerms.includes('sign_event'));
   assert(!requestedPerms.some(p=>p.startsWith('sign_event:')));
-  pass('FROSTR handshake, separate transport/account keys, user-approved signing permissions, one-time secret disposal');
+  pass('FROSTR handshake and encrypted-vault save work when both WebView stores reject writes');
 
   const relayUrls = ['wss://fast.test/', 'wss://second.test/', 'wss://activity.test/'];
   const activityFrames = relayUrls.map(() => []);
@@ -168,6 +202,28 @@ c.WebSocket=FakeSocket;
   assert.equal(signed.pubkey,account);c.signed=signed;assert(await run('verifyEvent(signed)'));
   const encrypted=await run(`nip44EncryptUniversal('Private message', await derivePublicKey(testRecipientSecret))`);c.encrypted=encrypted;
   assert.equal(await run(`nip44DecryptUniversal(encrypted,await derivePublicKey(testRecipientSecret))`),'Private message');
+  c.renderRelayList=c.setLoading=c.updateRelayIndicator=c.glowstrClaimCoreRelay=c.glowstrRefreshCoreSubscriptions=
+    c.subscribeUserSpecificEvents=c.glowstrSubscribeSocketToActiveChat=()=>{};
+  const rendered=[];
+  c.renderNote=ev=>rendered.push(ev.id);
+  c.bufferOrRenderNote=()=>{};
+  c.updateFeedCount=()=>{};
+  run(`state.nip46=null; connectRelay(GLOWSTR_RELAY_V42.relay)`);
+  for(let i=0;i<100 && run("Object.values(state.relays)[0].status")!=='connected';i++) await new Promise(r=>setTimeout(r,2));
+  assert.equal(run("Object.values(state.relays)[0].status"),'connected');
+  assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record,'Feed relay connection must not erase a pairing that was not loaded');
+  run(`loadSavedState();state.eventsById={};state.eventIds=new Set();state.hashtags={};state.eventCount=0;`);
+  const note=await run(`signEventUniversal({kind:1,created_at:Math.floor(Date.now()/1000),tags:[],content:'Accepted without relay echo'})`);
+  c.testNote=note;
+  run(`glowstrRememberPublishV42(testNote);connectRelay(GLOWSTR_RELAY_V42.relay)`);
+  for(let i=0;i<100 && run("Object.values(state.relays)[0].status")!=='connected';i++) await new Promise(r=>setTimeout(r,2));
+  assert.equal(run("Object.values(state.relays)[0].status"),'connected');
+  await run(`Object.values(state.relays)[0].ws.onmessage({data:JSON.stringify(['OK',testNote.id,true,''])})`);
+  assert.deepEqual(rendered,[note.id]);
+  assert.equal(run('_glowstrPendingPublishesV42.has(testNote.id)'),false);
+  run('state.relays={}');
+  pass('first-party relay acknowledgment renders the signed note without waiting for an echo');
+
   await assert.rejects(run(`encryptDmUniversal('Legacy',await derivePublicKey(testRecipientSecret))`),/NIP-17/);
   pass('remote event signing and NIP-44 messaging; FROSTR legacy NIP-04 disabled');
   // Gift wraps arrive once per inbox relay; each unwrap costs two signer round trips.
@@ -191,24 +247,53 @@ c.WebSocket=FakeSocket;
   pass('forged body, wrong author, request ID and subscription responses ignored');
   run(`testMode='changed-template'`);
   await assert.rejects(run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Expected content'})`),/mismatch|changed|requested/i);
+  run(`testMode='invalid-signature'`);
+  await assert.rejects(run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Expected content'})`),/invalid event signature/);
   run(`testMode='deny'`);
   await assert.rejects(run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Denied'})`),/denied/);
   run(`testMode='disconnect'`);await assert.rejects(run(`nip46Request('ping',[],1000)`),/disconnected/);
   run(`testMode='timeout'`);await assert.rejects(run(`nip46Request('ping',[],40)`),/timeout/);
   assert.equal(run('_glowstrNip46Pending.size'),0);
   pass('signer changes, denial, disconnect and timeout fail closed and clean up');
-  // Native process restart: tab storage disappears; restore only the matching account.
-  run(`testMode='normal';state.privateKey=null;state.publicKey=null;state.nip46=null;state.signerMethod=null;`);
-  sessionStorage.clear();run('loadSavedState()');assert.equal(run('state.signerMethod'),'frostr');assert.equal(run('state.privateKey'),null);
-  assert.equal(await run(`nip46Request('ping',[],1000)`),'pong');
+  // Closing loses the WebView, not the Android records. An unreadable vault is not logout.
+  localStorage.clear();sessionStorage.clear();
+  native.locked=true;
+  run(`state.privateKey=null;state.publicKey=null;state.nip46=null;state.signerMethod=null;loadSavedState()`);
+  assert.equal(run('state.publicKey'),account);
+  assert.equal(run('state.signerMethod'),'frostr');
+  assert.equal(run('state.nip46'),null);
+  assert.match(element('remembered-login-status').textContent,/account is remembered/);
+  run('glowstrReconnectSigner(); savePublicState()');
+  c.document.visibilityState='hidden';documentEvents.get('visibilitychange')();
+  assert.equal(run('state.publicKey'),account);
+  assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record);
+  assert.equal(JSON.parse(nativeRecords.get('public')).signerMethod,'frostr');
+  native.locked=false;
+  c.document.visibilityState='visible';documentEvents.get('visibilitychange')();
+  assert.equal(run('state.nip46.clientPubKey'),record.nip46.clientPubKey);
+  assert.equal(element('remembered-login-status').hidden,true);
+  run(`testMode='disconnect'`);await assert.rejects(run(`nip46Request('ping',[],1000)`),/disconnected/);
+  assert.equal(run('state.publicKey'),account);
+  assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record);
+  run(`testMode='normal'`);assert.equal(await run(`nip46Request('ping',[],1000)`),'pong');
+  pass('cold restore keeps the account; unlock and signer return reuse the same pairing');
   const publicRecord=JSON.parse(nativeRecords.get('public')); publicRecord.publicKey=signer;
   nativeRecords.set('public',JSON.stringify(publicRecord));
   run(`state.publicKey=null;state.nip46=null;state.signerMethod=null;`);sessionStorage.clear();run('loadSavedState()');
   assert.equal(run('state.nip46'),null);
-  pass('Android restart retains remote session; mismatched account cannot restore it');
+  pass('mismatched account cannot restore an Android pairing');
   assert.equal(await run(`connectBunker(url,{method:'frostr',expectedPublicKey:'a'.repeat(64)})`),false);
   assert.equal(run('state.nip46'),null);assert.equal(run('state.privateKey'),null);assert.equal(nativeRecords.has('remote'),false);
   pass('wrong FROSTR npub rejects connection and erases failed session');
+  for (const field of ['failPublicWrite','failRemoteWrite']) {
+    native[field]=true;
+    assert.equal(await run(`connectBunker(url,{method:'frostr',expectedPublicKey:account})`),true);
+    assert.match(toasts.at(-1),/couldn’t save your login/);
+    assert.equal(element('remembered-login-status').hidden,false);
+    assert.equal(await run(`nip46Request('ping',[],1000)`),'pong');
+    native[field]=false;
+  }
+  pass('failed Android identity or pairing save warns without blocking the current session');
   assert.equal(await run(`connectBunker(url,{method:'frostr',expectedPublicKey:account})`),true);
   run(`testMode='pending'`);
   const pending=run(`nip46Request('ping',[],1000)`);const rejected=assert.rejects(pending,/session changed/);
@@ -301,6 +386,14 @@ c.WebSocket=FakeSocket;
   assert.equal((await run(`signEventUniversal({kind:1,created_at:1700000005,tags:[],content:'Igloo note'})`)).pubkey,account);
   run('logout()');
   pass('FROSTR connects to Igloo through nostrconnect://, checks the npub, and skips Igloo-unsupported switch_relays');
+  assert.equal(await run(`connectBunker(url,{method:'frostr',expectedPublicKey:account})`),true);
+  run('setPersistKey(false)');
+  assert(!nativeRecords.has('public') && !nativeRecords.has('remote'));
+  assert.equal(await run(`nip46Request('ping',[],1000)`),'pong');
+  sessionStorage.clear();
+  run('state.publicKey=null;state.nip46=null;state.signerMethod=null;loadSavedState()');
+  assert.equal(run('state.publicKey'),null);
+  pass('turning off Stay logged in preserves the live connection but not the next launch');
   const nip05Pubkey='a'.repeat(64);
   c.fetch=async()=>({ok:true,text:async()=>JSON.stringify({names:{alice:nip05Pubkey}})});
   assert.equal(await run(`glowstrVerifyProfileNip05('${nip05Pubkey}','alice@example.com')`),true);

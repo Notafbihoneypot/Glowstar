@@ -6,6 +6,11 @@ Start with [`docs/SECURITY-AUDIT-2026-11-10.md`](docs/SECURITY-AUDIT-2026-11-10.
 
 [`GLOWSTR_NOSTR_LEARNING.md`](GLOWSTR_NOSTR_LEARNING.md) tracks verified Nostr behavior, Glowstr decisions, and open interoperability checks.
 
+## Android 0.3.25
+
+- Photos and Recent Notes switch both ways. Profile counts show recent notes loaded, not an all-time total. With Stay logged in enabled, Glowstr keeps a local copy of your profile and recent notes for reopening offline.
+- Relays shows connection status and Add first. Settings, Tor, paid relays, mesh/Bluetooth, and relay-list publishing open on demand.
+
 ## Android 0.3.24
 
 - **Stay logged in** saves the Frost Fed Bunker pairing automatically. Closing Glowstr or losing the signer connection does not discard the pairing.

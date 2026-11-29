@@ -7,7 +7,7 @@
 <title>GLOWSTR</title>
 <meta name="description" content="Glowstr — a retro privacy-first Nostr PWA client">
 <meta name="theme-color" content="#0a0a0a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-S6g6tNCueio32GD6yUZ6r9Midt2KtVIh/SylDXu1mmE='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:; manifest-src 'self' data:;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data: https:; script-src 'self' 'sha256-i8CCYKNMXTuF1DWWm3HaygPU6srlj6Pmza2hyBw0ZOw='; script-src-attr 'none'; connect-src 'self' https: wss: ws://127.0.0.1:8787 ws://localhost:8787; img-src 'self' https: data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://w.soundcloud.com https://open.spotify.com https://embed.wavlake.com; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self' blob:; manifest-src 'self' data:;">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjogIkdMT1dTVFIiLCAic2hvcnRfbmFtZSI6ICJHTE9XU1RSIiwgImRlc2NyaXB0aW9uIjogIlNlZSBUaHJvdWdoIHRoZSBOb2lzZSBcdTIwMTQgUHJpdmFjeS1maXJzdCBOb3N0ciBjbGllbnQiLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiIzBhMGEwYSIsICJ0aGVtZV9jb2xvciI6ICIjRkY2NjAwIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCMmFXVjNRbTk0UFNJd0lEQWdNVGt5SURFNU1pSStDanh5WldOMElIZHBaSFJvUFNJeE9USWlJR2hsYVdkb2REMGlNVGt5SWlCbWFXeHNQU0lqTUdFd1lUQmhJaTgrQ2p4eVpXTjBJSGc5SWpnaUlIazlJamdpSUhkcFpIUm9QU0l4TnpZaUlHaGxhV2RvZEQwaU1UYzJJaUJtYVd4c1BTSnViMjVsSWlCemRISnZhMlU5SWlOR1JqWTJNREFpSUhOMGNtOXJaUzEzYVdSMGFEMGlOQ0l2UGdvOGRHVjRkQ0I0UFNJNU5pSWdlVDBpTVRFd0lpQm1iMjUwTFdaaGJXbHNlVDBpYlc5dWIzTndZV05sSWlCbWIyNTBMWE5wZW1VOUlqUTRJaUJtYjI1MExYZGxhV2RvZEQwaVltOXNaQ0lnWm1sc2JEMGlJMFpHTmpZd01DSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krUnp3dmRHVjRkRDRLUEhSbGVIUWdlRDBpT1RZaUlIazlJakUxTUNJZ1ptOXVkQzFtWVcxcGJIazlJbTF2Ym05emNHRmpaU0lnWm05dWRDMXphWHBsUFNJeE5pSWdabWxzYkQwaUkyTmpOVEl3TUNJZ2RHVjRkQzFoYm1Ob2IzSTlJbTFwWkdSc1pTSStSMHhQVjFOVVVqd3ZkR1Y0ZEQ0S1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
@@ -340,10 +340,11 @@ main { flex: 1; width: 100%; margin: 0 auto; padding: 0; }
 .setting-check { display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; }
 .setting-check input { width:18px; height:18px; flex:none; }
 #keys-logged-out > .setting-check { margin-bottom:8px; }
-.login-section { border:1px solid var(--xmr-gray); background:var(--xmr-darker); }
-.login-section + .login-section { margin-top:4px; }
-.login-header { min-height:44px; padding:12px; line-height:20px; font-family:var(--font-display); cursor:pointer; }
-.login-header:hover, .login-section[open] > .login-header { background:rgba(255,255,255,.04); color:var(--xmr-orange); }
+.login-section, .relay-options { border:1px solid var(--xmr-gray); background:var(--xmr-darker); }
+.login-section + .login-section, .relay-options + .relay-options { margin-top:4px; }
+.login-header, .relay-options > summary { min-height:44px; padding:12px; line-height:20px; font-family:var(--font-display); cursor:pointer; }
+.login-header:hover, .login-section[open] > .login-header,
+.relay-options > summary:hover, .relay-options[open] > summary { background:rgba(255,255,255,.04); color:var(--xmr-orange); }
 .login-body { display:grid; gap:8px; padding:4px 12px 12px; }
 .login-body .profile-edit-input { margin-bottom:0; }
 .login-desc { color:var(--xmr-text-dim); line-height:1.45; margin:0; }
@@ -373,21 +374,25 @@ main { flex: 1; width: 100%; margin: 0 auto; padding: 0; }
 .signing-dots span:nth-child(3) { animation-delay: 0.4s; }
 
 /* RELAYS */
-.relay-manager { padding: 20px; }
+.relay-manager { padding: 16px 20px; max-width: 740px; margin-inline: auto; }
+.relay-options > div { padding: 8px 12px 12px; }
+.relay-options .relay-input { width: 100%; margin: 6px 0 8px; }
+.relay-options .login-desc + button { margin-top: 8px; }
+.relay-options .xmr-relay-url { overflow-wrap: anywhere; }
 .relay-section-title { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 3px; color: var(--xmr-orange); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--xmr-gray); }
 .relay-list { list-style: none; }
-.relay-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--xmr-gray); margin-bottom: 6px; background: var(--xmr-darker); transition: border-color 0.2s; }
+.relay-item { display: flex; align-items: center; gap: 8px; padding: 0 0 0 10px; border: 1px solid var(--xmr-gray); margin-bottom: 4px; background: var(--xmr-darker); }
 .relay-item:hover { border-color: var(--xmr-orange-dim); }
 .relay-status { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .relay-status.ok { background: var(--xmr-green); box-shadow: 0 0 4px var(--xmr-green); }
 .relay-status.err { background: var(--xmr-red); box-shadow: 0 0 4px var(--xmr-red); }
 .relay-status.pending { background: #ffaa00; box-shadow: 0 0 4px #ffaa00; }
-.relay-url { flex: 1; font-family: var(--font-mono); font-size: 0.95rem; color: var(--xmr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.relay-url { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 0.95rem; color: var(--xmr-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .relay-latency { font-family: var(--font-retro); font-size: 0.95rem; color: var(--xmr-text-dim); flex-shrink: 0; }
-.relay-remove { background: none; border: 1px solid var(--xmr-red); color: var(--xmr-red); font-size: 0.95rem; padding: 3px 8px; cursor: pointer; font-family: var(--font-mono); transition: all 0.2s; }
+.relay-remove { background: none; border: 0; color: var(--xmr-red); min-width: 44px; min-height: 44px; cursor: pointer; font: inherit; }
 .relay-remove:hover { background: var(--xmr-red); color: #000; }
-.relay-add-box { display: flex; gap: 8px; margin-top: 16px; }
-.relay-input { flex: 1; background: var(--xmr-darker); border: 1px solid var(--xmr-gray-light); color: var(--xmr-text); font-family: var(--font-mono); font-size: 0.95rem; padding: 8px 12px; outline: none; }
+.relay-add-box { display: flex; gap: 8px; margin: 8px 0 12px; }
+.relay-input { flex: 1; min-width: 0; background: var(--xmr-darker); border: 1px solid var(--xmr-gray-light); color: var(--xmr-text); font-family: var(--font-mono); font-size: 0.95rem; padding: 8px 12px; outline: none; }
 .relay-input:focus { border-color: var(--xmr-orange-dim); }
 .relay-input::placeholder { color: var(--xmr-text-dim); }
 
@@ -693,7 +698,7 @@ main { flex: 1; width: 100%; margin: 0 auto; padding: 0; }
 .profile-notes-title { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 2px; color: var(--xmr-text-dim); padding: 12px 20px; }
 
 /* PROFILE TABS */
-.profile-tab { padding: 4px 10px; cursor: pointer; transition: all 0.15s; user-select: none; }
+.profile-tab { padding: 4px 10px; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: inherit; font: inherit; cursor: pointer; }
 .profile-tab:hover { color: var(--xmr-orange-glow); }
 .profile-tab.active { color: var(--xmr-orange); border-bottom: 2px solid var(--xmr-orange); }
 
@@ -2973,36 +2978,26 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
     <!-- RELAYS -->
     <div class="view" id="view-relays">
       <div class="relay-manager">
-        <div class="relay-section-title">RELAY NODES</div>
+        <div class="relay-section-title">YOUR RELAYS</div>
         <ul class="relay-list" id="relay-list"></ul>
         <div class="relay-add-box">
-          <input class="relay-input" id="relay-input" placeholder="wss://relay.example.com" />
+          <input class="relay-input" id="relay-input" type="url" placeholder="wss://relay.example.com" aria-label="Relay URL" autocomplete="off" spellcheck="false" />
           <button class="btn btn-small" data-glow-click="h0075">ADD</button>
         </div>
-        <div class="relay-add-box" style="flex-wrap:wrap;align-items:center;">
-          <label for="notification-relay">Activity notification relay</label>
-          <select class="relay-input" id="notification-relay" style="min-width:0;max-width:100%;">
-            <option value="">Automatic (two fastest)</option>
-          </select>
-        </div>
-        <div class="info-box" style="margin-top:16px;">
-          Relays are servers that store and transmit Nostr events.
-          Connect to multiple relays for better censorship resistance.
-          The activity relay listens for mentions, replies, reactions, reposts and zaps.
-          It does not change your signer connection or DM inbox relays.
-        </div>
-        <button class="btn btn-small" id="disconnect-clearnet-relays" type="button">Disconnect clearnet relays briefly</button>
+        <details class="relay-options" name="relay-options">
+          <summary>Relay settings</summary>
+          <div>
+            <label for="notification-relay">Activity notification relay</label>
+            <select class="relay-input" id="notification-relay"><option value="">Automatic (two fastest)</option></select>
+            <p class="login-desc">Routes mentions, replies, reactions, reposts and zaps. This does not change your signer or DM relays.</p>
+            <button class="btn btn-small" id="disconnect-clearnet-relays" type="button">Disconnect clearnet relays briefly</button>
+          </div>
+        </details>
 
-        <div class="relay-section-title" style="margin-top:24px;color:var(--xmr-tor-glow);border-bottom-color:var(--xmr-tor-dim);">🧅 TOR / ONION RELAYS</div>
-        <div class="tor-info-box">
-          Connect to .onion relays for maximum privacy. Your IP is hidden
-          from relay operators and your ISP can't see which relays you use.
-          <br><br>
-          <strong style="color:#fff;">Requirements:</strong><br>
-          → <strong>Android:</strong> Install <a href="https://orbot.app" target="_blank" rel="noopener noreferrer">Orbot</a> and enable VPN mode for this browser<br>
-          → <strong>Desktop:</strong> Use <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Tor Browser</a> or configure a SOCKS5 proxy (127.0.0.1:9050)<br>
-          → <strong>Note:</strong> Onion relays use <strong>ws://</strong> (not wss://) — this is normal and secure within Tor
-        </div>
+        <details class="relay-options" name="relay-options">
+          <summary>Tor / onion relays</summary>
+          <div>
+        <p class="tor-info-box">Enable <a href="https://orbot.app" target="_blank" rel="noopener noreferrer">Orbot</a> VPN mode for Glowstr on Android, or use <a href="https://www.torproject.org/download/" target="_blank" rel="noopener noreferrer">Tor Browser</a> on desktop. Onion relays use <code>ws://</code> over Tor. Adding one does not route your other relays through Tor.</p>
 
         <div class="tor-relay-presets" id="tor-relay-presets">
           <button class="tor-relay-btn" data-glow-click="h0076">
@@ -3034,18 +3029,18 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
           <button class="btn btn-small" data-glow-click="h0082" style="border-color:var(--xmr-tor-dim);color:var(--xmr-tor-glow);">TEST TOR CONNECTION</button>
         </div>
 
-        <div class="relay-section-title" style="margin-top:24px;color:var(--xmr-orange);border-bottom-color:var(--xmr-orange-dim);">ɱ MONERO-PAID RELAYS</div>
-        <div class="info-box">
-          Paid relays fight spam — pay a small XMR fee (~$1) to whitelist your pubkey.
-          Reading is always free. Publishing requires payment.
-          <strong style="color:var(--xmr-orange);">Your sats-free, private alternative to Lightning paywalls.</strong>
-        </div>
+          </div>
+        </details>
+
+        <details class="relay-options" name="relay-options">
+          <summary>Monero-paid relays</summary>
+          <div>
 
         <!-- GLOWSTR_V4_2_STABLE_START -->
         <div class="xmr-relay-card glowstr-relay-card" id="glowstr-relay-card">
           <div class="xmr-relay-name">GLOWSTR RELAY <span class="xmr-badge">ɱ XMR WRITE</span></div>
           <div class="xmr-relay-url">wss://notafbihoneypotrelay.com/</div>
-          <div class="xmr-relay-desc">Live first-party Glowstr relay. Reading is free. Paid writes use NIP-42 authentication plus a $10/year or $40 lifetime-of-service Monero entitlement.</div>
+          <div class="xmr-relay-desc">Free to read. Posting requires a $10 yearly or $40 lifetime-of-service membership paid in Monero.</div>
           <div class="glowstr-membership-line">STATUS: <span class="glowstr-membership-status" id="glowstr-relay-membership">NOT CHECKED</span></div>
           <div class="xmr-relay-actions">
             <button class="btn-xmr" id="glowstr-relay-connect" type="button">+ CONNECT</button>
@@ -3101,12 +3096,13 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
         </div>
         <button class="btn" data-glow-click="h0092" style="width:100%;margin-top:8px;">ADD ALL XMR RELAYS</button>
 
-        <!-- GLOWSTR_V5_2_MESH_START -->
-        <div class="relay-section-title mesh-relay-section" style="color:var(--xmr-cyan);border-bottom-color:var(--xmr-cyan);">📡 LOCAL MESH / COLLAPSE MODE</div>
-        <div class="info-box mesh-warning">
-          Offline transport for <strong>public signed Nostr notes</strong>. Glowstr still verifies every event ID and Schnorr signature before showing it.
-          Private DMs, wallet data, and keys are never sent through this mesh mode.
-        </div>
+          </div>
+        </details>
+
+        <details class="relay-options" name="relay-options">
+          <summary>Local mesh and Bluetooth</summary>
+          <div>
+        <p class="info-box mesh-warning">Send verified, public Nostr notes without internet. Private messages, wallet data and keys are never sent through mesh.</p>
         <div class="mesh-grid">
           <div class="mesh-card" id="mesh-meshtastic-card">
             <div class="mesh-card-title">MESHTASTIC // BLUETOOTH → LoRa</div>
@@ -3155,14 +3151,16 @@ body[data-custom-cursor="on"] * { cursor: inherit; }
           <label><input id="mesh-queue-internet" type="checkbox" checked /> <span>Keep mesh-sent notes in the unsigned queue for later normal-relay publication when Internet access returns.</span></label>
           <div class="mesh-row"><button class="btn btn-small" id="mesh-disconnect-all" type="button">DISCONNECT ALL MESH</button><span class="mesh-feed-note">Use the MESH feed to see notes received through any mesh transport.</span></div>
         </div>
-        <!-- GLOWSTR_V5_2_MESH_END -->
+          </div>
+        </details>
 
-        <div class="relay-section-title" style="margin-top:24px;">NIP-65 OUTBOX MODEL</div>
-        <div class="info-box">
-          NIP-65 tells other clients which relays you read from and write to.
-          Publishing a relay list (kind 10002) makes you discoverable.
-        </div>
-        <button class="btn btn-small" data-glow-click="h0093" id="publish-nip65-btn" style="width:100%;">PUBLISH MY RELAY LIST (NIP-65)</button>
+        <details class="relay-options" name="relay-options">
+          <summary>Publish relay list (NIP-65)</summary>
+          <div>
+            <p class="login-desc">Publish your relay list so other Nostr clients can find where you read and post.</p>
+            <button class="btn btn-small" data-glow-click="h0093" id="publish-nip65-btn">Publish my relay list</button>
+          </div>
+        </details>
       </div>
     </div>
 
@@ -4769,6 +4767,10 @@ function glowstrResetAccountContext() {
   state.replyTo = null;
   state.activeTip = null;
   state.pendingUsername = null;
+  state.viewingPubkey = null;
+  _glowstrOpenProfile = null;
+  _glowstrOwnNotes = [];
+  glowstrClearOwnProfileCache();
 
   // The feed selection may contain authors from the prior account.
   state.feedBuffer = [];
@@ -5007,10 +5009,13 @@ function saveState() {
 // Retry a vault read after unlock; closing the WebView never changes saved credentials.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') glowstrResumeRemoteSigner();
+  else if (_glowstrOwnProfileSaveTimer) glowstrSaveOwnProfileCache();
 });
 
 function setPersistKey(persist) {
   state.persistKey = !!persist;
+  if (state.persistKey) glowstrQueueOwnProfileSave();
+  else glowstrClearOwnProfileCache();
   glowstrSyncPersistUi();
   if (state.publicKey && saveState()) showToast('Stay logged in: ' + (persist ? 'ON' : 'OFF'));
 }
@@ -6100,6 +6105,7 @@ function connectRelay(url) {
       glowstrRefreshCoreSubscriptions();
       if (state.publicKey) subscribeUserSpecificEvents();
       glowstrSubscribeSocketToActiveChat(ws);
+      glowstrFetchOpenProfile();
     };
     ws.onmessage = async (msg) => {
       const frameSize = (typeof msg.data === 'string' ? msg.data.length : (msg.data?.byteLength || 0));
@@ -6269,6 +6275,8 @@ function handleEvent(event, relayUrl) {
       if (!state.profiles[event.pubkey] || event.created_at > (state.profiles[event.pubkey]._ts || 0)) {
         state.profiles[event.pubkey] = { ...safeMeta(meta), _ts: event.created_at };
         updateProfilesInFeed(event.pubkey);
+        glowstrRefreshProfileIdentity(event.pubkey);
+        if (event.pubkey === state.publicKey) glowstrQueueOwnProfileSave();
       }
     } catch(e) {}
     return;
@@ -6280,9 +6288,11 @@ function handleEvent(event, relayUrl) {
       state.followEvent = event;
       state.following = new Set();
       (event.tags || []).forEach(tag => {
-        if (tag[0] === 'p' && tag[1]) state.following.add(tag[1]);
+        if (tag[0] === 'p' && /^[0-9a-f]{64}$/.test(tag[1] || '')) state.following.add(tag[1]);
       });
       updateFollowingCount();
+      if (state.persistKey) savePublicState();
+      glowstrRefreshProfileFollowing();
       glowstrInvalidateFeedSelection();
       glowstrRefreshCoreSubscriptions();
     }
@@ -6592,6 +6602,11 @@ function handleEvent(event, relayUrl) {
     state.eventCount++;
     state.eventsById[event.id] = event;
     state.events.unshift(event);
+    if (event.pubkey === state.publicKey) {
+      _glowstrOwnNotes = glowstrRecentProfileNotes(state.publicKey);
+      glowstrQueueOwnProfileSave();
+    }
+    if (_glowstrOpenProfile?.pubkey === event.pubkey) glowstrQueueProfileNotesRender();
     glowstrInvalidateFeedSelection();
     // Cap memory: when we exceed 1000 notes, drop oldest 200 in one batch
     // (cheaper than popping one at a time on every incoming event)
@@ -7530,7 +7545,8 @@ function renderRelayList() {
 
     const urlDiv = document.createElement('div');
     urlDiv.className = 'relay-url';
-    urlDiv.appendChild(document.createTextNode(url));
+    urlDiv.title = url;
+    urlDiv.textContent = url.startsWith('wss://') ? url.slice(6) : url;
     if (url.includes('.onion')) {
       const b = document.createElement('span'); b.className = 'onion-tag'; b.textContent = '🧅 ONION'; urlDiv.appendChild(b);
     }
@@ -7539,19 +7555,16 @@ function renderRelayList() {
       b.style.cssText = 'background:rgba(255,191,0,0.15);color:var(--xmr-amber);border-color:var(--xmr-amber-dim);';
       b.textContent = '💰 PAID'; urlDiv.appendChild(b);
     }
-    if (info.attempts >= 3) {
-      const fail = document.createElement('span');
-      fail.style.cssText = 'color:var(--xmr-red);font-family:var(--font-retro);font-size:0.90rem;';
-      fail.textContent = ' FAILED'; urlDiv.appendChild(fail);
-    }
 
     const latency = document.createElement('div');
     latency.className = 'relay-latency';
-    latency.textContent = info.latency ? info.latency + 'ms' : '—';
+    latency.textContent = info.status === 'connected' && info.latency ? info.latency + ' ms'
+      : info.attempts >= 3 ? 'Failed' : info.status === 'connecting' ? 'Connecting' : info.status === 'connected' ? 'Online' : 'Offline';
 
     const remove = document.createElement('button');
     remove.className = 'relay-remove';
     remove.type = 'button';
+    remove.setAttribute('aria-label', 'Remove relay ' + url);
     remove.textContent = '✕';
     remove.addEventListener('click', () => disconnectRelay(url));
 
@@ -9228,26 +9241,19 @@ function closeThread() {
 }
 
 // ═══ PHOTO GALLERY (NIP-94 + scraped from notes) ═══
-function toggleProfileTab(tab, pubkey) {
-  const short = pubkey.slice(0, 8);
-  const notesEl = document.getElementById('profile-notes');
-  const galleryEl = document.getElementById('profile-gallery');
-  const tabNotes = document.getElementById('tab-notes-' + short);
-  const tabGallery = document.getElementById('tab-gallery-' + short);
-  if (!notesEl || !galleryEl) return;
-
-  if (tab === 'gallery') {
-    notesEl.style.display = 'none';
-    galleryEl.style.display = 'block';
-    if (tabNotes) tabNotes.classList.remove('active');
-    if (tabGallery) tabGallery.classList.add('active');
-    renderProfileGallery(pubkey);
-  } else {
-    notesEl.style.display = 'block';
-    galleryEl.style.display = 'none';
-    if (tabNotes) tabNotes.classList.add('active');
-    if (tabGallery) tabGallery.classList.remove('active');
+function toggleProfileTab(tab) {
+  const notes = document.getElementById('profile-notes');
+  const photos = document.getElementById('profile-gallery');
+  if (!notes || !photos || !_glowstrOpenProfile || !['notes','photos'].includes(tab)) return;
+  const showPhotos = _glowstrOpenProfile.photos = tab === 'photos';
+  notes.hidden = showPhotos;
+  photos.hidden = !showPhotos;
+  for (const button of document.querySelectorAll('[data-glow-action="profile-tab"]')) {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   }
+  if (showPhotos) renderProfileGallery(_glowstrOpenProfile.pubkey);
 }
 
 function renderProfileGallery(pubkey) {
@@ -9261,7 +9267,7 @@ function renderProfileGallery(pubkey) {
   const seenUrls = new Set();
 
   // Pass 1: scrape from cached notes
-  const userNotes = state.events.filter(e => e.pubkey === pubkey);
+  const userNotes = glowstrRecentProfileNotes(pubkey, Infinity);
   userNotes.forEach(ev => {
     const urls = extractImageUrls(ev.content);
     urls.forEach(url => {
@@ -9275,6 +9281,7 @@ function renderProfileGallery(pubkey) {
   // Pass 2: query for kind 1063 (NIP-94 file metadata) and kind 20 (picture posts)
   nostrSearch([{ kinds: [1063, 20], authors: [pubkey], limit: 100 }], 4000).then(events => {
     events.forEach(ev => {
+      if (ev.pubkey !== pubkey || (ev.kind !== 1063 && ev.kind !== 20)) return;
       const urlTag = (ev.tags || []).find(t => t[0] === 'url');
       const altTag = (ev.tags || []).find(t => t[0] === 'alt');
       if (urlTag && urlTag[1] && !seenUrls.has(urlTag[1])) {
@@ -11392,14 +11399,183 @@ async function approvePost(postId, postPubkey, ref) {
   } catch(e) { showToast('Approve error: ' + e.message); }
 }
 
+const GLOWSTR_PROFILE_NOTE_LIMIT = 30;
+const GLOWSTR_OWN_PROFILE_CACHE = 'glowstr_own_profile_v1';
+let _glowstrOwnNotes = [];
+let _glowstrOwnProfileSaveTimer = 0;
+let _glowstrOwnProfileRestoreEpoch = -1;
+let _glowstrOpenProfile = null;
+
+function glowstrIsProfileNote(event, pubkey) {
+  return event?.kind === 1 && event.pubkey === pubkey &&
+    event.created_at >= 1577836800 && event.created_at <= Math.floor(Date.now() / 1000) + 600;
+}
+
+function glowstrRecentProfileNotes(pubkey, limit = GLOWSTR_PROFILE_NOTE_LIMIT) {
+  const notes = new Map();
+  for (const source of [_glowstrOwnNotes, _glowstrOpenProfile?.notes || [], state.events || []]) {
+    for (const ev of source) if (glowstrIsProfileNote(ev, pubkey)) notes.set(ev.id, ev);
+  }
+  return [...notes.values()].sort((a, b) => b.created_at - a.created_at || a.id.localeCompare(b.id))
+    .slice(0, limit);
+}
+
+function glowstrClearOwnProfileCache() {
+  clearTimeout(_glowstrOwnProfileSaveTimer);
+  _glowstrOwnProfileSaveTimer = 0;
+  try { localStorage.removeItem(GLOWSTR_OWN_PROFILE_CACHE); } catch(e) {}
+}
+
+function glowstrQueueOwnProfileSave() {
+  if (state.persistKey && state.publicKey && !_glowstrOwnProfileSaveTimer) {
+    _glowstrOwnProfileSaveTimer = setTimeout(glowstrSaveOwnProfileCache, 150);
+  }
+}
+
+function glowstrSaveOwnProfileCache() {
+  clearTimeout(_glowstrOwnProfileSaveTimer);
+  _glowstrOwnProfileSaveTimer = 0;
+  if (!state.persistKey || !state.publicKey || _glowstrOwnProfileRestoreEpoch === _glowstrSignerEpoch) return;
+  const pubkey = state.publicKey;
+  try {
+    const profile = state.profiles[pubkey];
+    const notes = [];
+    let remaining = 192 * 1024;
+    for (const ev of glowstrRecentProfileNotes(pubkey)) {
+      const {id, sig, created_at, kind, tags, content} = ev;
+      const note = {id, sig, pubkey, created_at, kind, tags, content};
+      const length = JSON.stringify(note).length + 1;
+      if (length > remaining) continue;
+      remaining -= length;
+      notes.push(note);
+    }
+    const record = JSON.stringify({pubkey, profile, notes});
+    if (record.length <= 256 * 1024) localStorage.setItem(GLOWSTR_OWN_PROFILE_CACHE, record);
+  } catch(e) {}
+}
+
+async function glowstrLoadOwnProfileCache() {
+  const pubkey = state.publicKey, epoch = _glowstrSignerEpoch;
+  if (!state.persistKey || !pubkey) return;
+  try {
+    const raw = localStorage.getItem(GLOWSTR_OWN_PROFILE_CACHE);
+    if (!raw || raw.length > 256 * 1024) return;
+    const record = JSON.parse(raw);
+    if (record.pubkey !== pubkey) return;
+    if (Number.isSafeInteger(record.profile?._ts) && record.profile._ts > (state.profiles[pubkey]?._ts || 0)) {
+      state.profiles[pubkey] = {...safeMeta(record.profile), _ts:record.profile._ts};
+    }
+    if (!Array.isArray(record.notes)) return;
+    _glowstrOwnProfileRestoreEpoch = epoch;
+    const notes = await Promise.all(record.notes.slice(0, GLOWSTR_PROFILE_NOTE_LIMIT).map(async ev =>
+      glowstrIsProfileNote(ev, pubkey) && await glowstrVerifyAndCache(ev) ? ev : null));
+    if (state.publicKey !== pubkey || epoch !== _glowstrSignerEpoch) return;
+    _glowstrOwnNotes = [..._glowstrOwnNotes, ...notes.filter(Boolean)];
+    _glowstrOwnNotes = glowstrRecentProfileNotes(pubkey);
+    if (_glowstrOpenProfile?.pubkey === pubkey) glowstrRenderProfileNotes();
+  } catch(e) {
+    // A corrupt cache is not a substitute for a relay response.
+  } finally {
+    if (_glowstrOwnProfileRestoreEpoch === epoch) _glowstrOwnProfileRestoreEpoch = -1;
+  }
+}
+
+async function glowstrFetchOpenProfile() {
+  const view = _glowstrOpenProfile;
+  if (!view || view.queried || !glowstrConnectedRelays(1).length) return;
+  view.queried = view.loading = true;
+  glowstrRenderProfileNotes();
+  try {
+    const authors = [view.pubkey];
+    const events = await nostrSearch([
+      {kinds:[0], authors, limit:1},
+      {kinds:[1], authors, limit:GLOWSTR_PROFILE_NOTE_LIMIT},
+    ], 3500);
+    if (_glowstrOpenProfile !== view) return;
+    for (const ev of events) if (ev.kind === 0 && ev.pubkey === view.pubkey) handleEvent(ev, 'profile');
+    view.notes = events.filter(ev => glowstrIsProfileNote(ev, view.pubkey)).slice(0, GLOWSTR_PROFILE_NOTE_LIMIT);
+    if (view.pubkey === state.publicKey) {
+      _glowstrOwnNotes = glowstrRecentProfileNotes(view.pubkey);
+      glowstrQueueOwnProfileSave();
+    }
+  } catch(e) {
+    view.queried = false;
+    console.warn('Profile refresh failed');
+  } finally {
+    if (_glowstrOpenProfile === view) {
+      view.loading = false;
+      glowstrRenderProfileNotes();
+    }
+  }
+}
+
+function glowstrQueueProfileNotesRender() {
+  const view = _glowstrOpenProfile;
+  if (!view || view.frame) return;
+  view.frame = requestAnimationFrame(() => {
+    view.frame = 0;
+    if (_glowstrOpenProfile === view) glowstrRenderProfileNotes();
+  });
+}
+
+function glowstrRenderProfileNotes() {
+  const view = _glowstrOpenProfile;
+  const container = document.getElementById('profile-notes');
+  if (!view || !container) return;
+  const notes = glowstrRecentProfileNotes(view.pubkey);
+  document.getElementById('profile-notes-count').textContent = notes.length || (view.loading || !view.queried ? '—' : '0');
+  if (!notes.length) {
+    const message = view.loading ? 'Loading recent notes…' : view.queried
+      ? 'No recent notes found on the connected relays.' : 'No saved recent notes. Connect a relay to load them.';
+    container.innerHTML = '<div class="empty-state"><p>' + message + '</p></div>';
+    return;
+  }
+  container.innerHTML = notes.map(ev => {
+    const clean = extractImageUrls(ev.content).length ? stripImageUrls(ev.content) : ev.content;
+    const reactions = state.reactions[ev.id]?.count;
+    return '<div class="note-card"><div class="note-content">' + linkifyContent(escapeHtml(clean)) + '</div>' +
+      '<div class="xmr-text-dim" style="padding:0 12px 8px;">' + getTimeAgo(ev.created_at) +
+      (reactions ? ' · ♥ ' + reactions : '') + '</div></div>';
+  }).join('');
+}
+
+function glowstrRefreshProfileFollowing() {
+  const count = document.getElementById('profile-following-count');
+  if (count && _glowstrOpenProfile?.pubkey === state.publicKey) {
+    count.textContent = state.followEvent || state.following.size ? state.following.size : '—';
+  }
+}
+
+function glowstrRefreshProfileIdentity(pubkey) {
+  if (_glowstrOpenProfile?.pubkey !== pubkey) return;
+  const target = document.getElementById('profile-identity');
+  if (!target) return;
+  const profile = state.profiles[pubkey] || {};
+  const name = profile.display_name || profile.name || pubkey.slice(0, 16) + '...';
+  const initials = name.replace(/[^a-zA-Z0-9 ]/g, '').slice(0, 2).toUpperCase() || '??';
+  const avatar = glowstrRemoteMediaAllowed() && /^https?:\/\//i.test(profile.picture || '')
+    ? '<img src="' + escapeHtml(profile.picture) + '" alt="" data-glow-error="hide-show-next" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">' + initials + '</span>'
+    : initials;
+  target.innerHTML = '<div class="profile-card"><div class="profile-card-header">' +
+    '<div class="profile-card-avatar">' + avatar + '</div><div class="profile-card-info">' +
+    '<div class="profile-card-name">' + escapeHtml(name) + '<span id="profile-nip05-status"></span></div>' +
+    '<div class="profile-card-npub" data-glow-action="copy-value" data-value="' + pubkey + '">' + pubkey + '</div></div></div>' +
+    (profile.about ? '<div class="profile-card-bio">' + linkifyContent(escapeHtml(profile.about)) + '</div>' : '') + '</div>';
+  document.getElementById('profile-tip-jar').innerHTML = renderTipJar(pubkey, profile.xmr || profile.monero || profile.xmr_address || '', pubkey === state.publicKey);
+  if (profile.nip05) glowstrShowVerifiedNip05(pubkey, profile.nip05, document.getElementById('profile-nip05-status'));
+}
+
 function viewMyProfile() {
   if (!state.publicKey || state.publicKey.length !== 64) { showToast('Login first'); switchView('keys'); return; }
   viewUserProfile(state.publicKey);
 }
 
 function viewUserProfile(pubkey) {
+  if (!/^[0-9a-f]{64}$/.test(pubkey || '')) return;
+  _glowstrOpenProfile = {pubkey, notes:[], queried:false, loading:false};
   switchView('profile');
   renderProfileView(pubkey, pubkey === state.publicKey);
+  void glowstrFetchOpenProfile();
 }
 
 function lookupProfile() {
@@ -11411,21 +11587,7 @@ function lookupProfile() {
   }
   input = input.toLowerCase();
   if (!/^[0-9a-f]{64}$/.test(input)) { showToast('Enter a valid hex pubkey or npub1...'); return; }
-  renderProfileView(input, input === state.publicKey);
-  if (!state.profiles[input]) {
-    requestProfile(input);
-    showToast('Fetching profile from relays...');
-    // Also search relay.nostr.band for this pubkey
-    nostrSearch([{ kinds: [0], authors: [input], limit: 1 }], 4000).then(events => {
-      events.forEach(ev => {
-        try {
-          const meta = JSON.parse(ev.content || '{}');
-          state.profiles[ev.pubkey] = { ...safeMeta(meta), _ts: ev.created_at };
-          renderProfileView(input, input === state.publicKey);
-        } catch(e) {}
-      });
-    });
-  }
+  viewUserProfile(input);
 }
 
 // Memoization cache for expensive per-user computations
@@ -11479,44 +11641,13 @@ function renderProfileView(pubkey, isMe) {
   const container = document.getElementById('profile-content');
   const editPanel = document.getElementById('profile-edit-panel');
   const profile = state.profiles[pubkey] || {};
-  const name = profile.display_name || profile.name || pubkey.slice(0, 16) + '...';
-  const safeName = name.replace(/[^a-zA-Z0-9 ]/g, '').slice(0,2).toUpperCase() || '??';
-  const about = profile.about || '';
-  const nip05 = profile.nip05 || '';
-
-  // Compute stats (memoized)
-  const stats = getProfileStats(pubkey);
-  const noteCount = stats.noteCount;
-  const followerCount = stats.followers;
-  const followingCount = pubkey === state.publicKey ? state.following.size : '—';
-  const reactionCount = stats.reactions;
-
-  let avatarHtml;
-  if (glowstrRemoteMediaAllowed() && profile.picture && /^https?:\/\//i.test(profile.picture)) {
-    // Use a non-destructive error handler — hide the broken img and reveal initials below it
-    avatarHtml = '<img src="' + escapeHtml(profile.picture) + '" alt="" data-glow-error="hide-show-next" /><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">' + safeName + '</span>';
-  } else {
-    avatarHtml = safeName;
-  }
-
   const xmrAddr = profile.xmr || profile.monero || profile.xmr_address || '';
 
   container.innerHTML =
-    '<div class="profile-card">' +
-      '<div class="profile-card-header">' +
-        '<div class="profile-card-avatar">' + avatarHtml + '</div>' +
-        '<div class="profile-card-info">' +
-          '<div class="profile-card-name">' + escapeHtml(name) + '<span id="profile-nip05-status" style="font-family:var(--font-retro);font-size:0.90rem;color:var(--xmr-text-dim);"></span></div>' +
-          '<div class="profile-card-npub" data-glow-action="copy-value" data-value="' + pubkey + '">' + pubkey + '</div>' +
-        '</div>' +
-      '</div>' +
-      (about ? '<div class="profile-card-bio">' + linkifyContent(escapeHtml(about)) + '</div>' : '') +
-    '</div>' +
+    '<div id="profile-identity"></div>' +
     '<div class="profile-stats">' +
-      '<div class="profile-stat"><span class="profile-stat-value">' + noteCount + '</span><span class="profile-stat-label">Notes</span></div>' +
-      '<div class="profile-stat"><span class="profile-stat-value">' + followerCount + '</span><span class="profile-stat-label">Followers</span></div>' +
-      '<div class="profile-stat"><span class="profile-stat-value">' + followingCount + '</span><span class="profile-stat-label">Following</span></div>' +
-      '<div class="profile-stat"><span class="profile-stat-value">' + reactionCount + '</span><span class="profile-stat-label">♥ Received</span></div>' +
+      '<div class="profile-stat"><span class="profile-stat-value" id="profile-notes-count">—</span><span class="profile-stat-label">Recent notes loaded</span></div>' +
+      (isMe ? '<div class="profile-stat"><span class="profile-stat-value" id="profile-following-count">—</span><span class="profile-stat-label">Following</span></div>' : '') +
     '</div>' +
     '<div class="profile-actions">' +
       (!isMe && state.publicKey ? '<button class="follow-btn' + (state.following.has(pubkey) ? ' following' : '') + '" data-glow-action="toggle-follow" data-pubkey="' + pubkey + '">' + (state.following.has(pubkey) ? 'FOLLOWING' : 'FOLLOW') + '</button>' : '') +
@@ -11528,31 +11659,18 @@ function renderProfileView(pubkey, isMe) {
       '<button class="btn btn-small" data-glow-action="verify-user-notes" data-pubkey="' + pubkey + '">VERIFY SIGS</button>' +
     '</div>' +
     (getMood(pubkey) ? '<div class="mood-display">📡 ' + escapeHtml(getMood(pubkey)) + '</div>' : '') +
-    renderTipJar(pubkey, xmrAddr, isMe) +
+    '<div id="profile-tip-jar"></div>' +
     renderMusicPlayer(pubkey) +
     renderTop8Section(pubkey, isMe) +
-    '<div class="profile-notes-title" style="display:flex;align-items:center;gap:10px;cursor:pointer;" data-glow-action="toggle-profile-gallery" data-pubkey="' + pubkey + '"><span id="tab-notes-' + pubkey.slice(0,8) + '" class="profile-tab active">RECENT NOTES</span><span id="tab-gallery-' + pubkey.slice(0,8) + '" class="profile-tab">📷 PHOTOS</span></div>' +
-    '<div id="profile-notes"></div>' +
-    '<div id="profile-gallery" style="display:none;"></div>';
-  if (nip05) glowstrShowVerifiedNip05(pubkey, nip05, document.getElementById('profile-nip05-status'));
-
-  // Render their recent notes
-  const notesContainer = document.getElementById('profile-notes');
-  const userNotes = state.events.filter(e => e.pubkey === pubkey).slice(0, 30);
-  if (userNotes.length === 0) {
-    notesContainer.innerHTML = '<div class="empty-state"><p>No notes from this user in local cache.</p></div>';
-  } else {
-    userNotes.forEach(ev => {
-      const noteEl = document.createElement('div');
-      noteEl.className = 'note-card';
-      const imgUrls = extractImageUrls(ev.content);
-      const clean = imgUrls.length > 0 ? stripImageUrls(ev.content) : ev.content;
-      noteEl.innerHTML = '<div class="note-content">' + linkifyContent(escapeHtml(clean)) + '</div>' +
-        '<div style="font-family:var(--font-retro);font-size:0.90rem;color:var(--xmr-text-dim);margin-top:6px;">' + getTimeAgo(ev.created_at) +
-        ' · ♥ ' + ((state.reactions[ev.id]?.count) || 0) + '</div>';
-      notesContainer.appendChild(noteEl);
-    });
-  }
+    '<div class="profile-notes-title">' +
+      '<button type="button" class="profile-tab active" data-glow-action="profile-tab" data-tab="notes" aria-controls="profile-notes" aria-pressed="true">Recent notes</button>' +
+      '<button type="button" class="profile-tab" data-glow-action="profile-tab" data-tab="photos" aria-controls="profile-gallery" aria-pressed="false">Photos</button>' +
+    '</div>' +
+    '<div id="profile-notes"></div><div id="profile-gallery" hidden></div>';
+  glowstrRefreshProfileIdentity(pubkey);
+  glowstrRefreshProfileFollowing();
+  glowstrRenderProfileNotes();
+  if (_glowstrOpenProfile?.photos) toggleProfileTab('photos');
 
   document.getElementById('profile-back-to-mine').hidden = isMe || !state.publicKey;
   if (editPanel) editPanel.style.display = 'none';
@@ -11562,7 +11680,7 @@ function renderProfileView(pubkey, isMe) {
     setVal('edit-about', profile.about || '');
     setVal('edit-picture', profile.picture || '');
     setVal('edit-xmr', xmrAddr);
-    setVal('edit-nip05', nip05);
+    setVal('edit-nip05', profile.nip05);
     setVal('edit-music', profile.music || profile.audio || '');
     // Glowstr customs (NIP-78)
     const customs = state.userCustoms?.[pubkey] || {};
@@ -11587,7 +11705,7 @@ function showEditProfile() {
   if (panel.style.display === 'block') {
     // Pre-populate from current profile
     const p = state.profiles[state.publicKey] || {};
-    const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
     setVal('edit-name', p.display_name || p.name);
     setVal('edit-about', p.about);
     setVal('edit-picture', p.picture);
@@ -11639,6 +11757,7 @@ async function saveProfile() {
       // Broadcast profile to all our connected relays
       const sent = broadcastEvent(signedEvent);
       state.profiles[state.publicKey] = { ...safeMeta(meta), _ts: Math.floor(Date.now() / 1000) };
+      glowstrQueueOwnProfileSave();
 
       // Also broadcast to common discovery relays even if we're not connected to them
       // This dramatically improves visibility from other clients
@@ -11686,7 +11805,7 @@ function countReactionsReceived(pubkey) {
 
 // Verify signatures of a user's notes
 async function verifyUserNotes(pubkey) {
-  const userNotes = state.events.filter(e => e.pubkey === pubkey).slice(0, 10);
+  const userNotes = glowstrRecentProfileNotes(pubkey).slice(0, 10);
   if (userNotes.length === 0) { showToast('No notes to verify'); return; }
 
   showToast('Verifying ' + userNotes.length + ' signatures...');
@@ -12962,6 +13081,7 @@ async function publishRelayList() {
 function switchView(name) {
   const currentlyOnProfile=document.getElementById('view-profile')?.classList.contains('active');
   if(currentlyOnProfile&&name!=='profile'){
+    _glowstrOpenProfile = null;
     for(const [pid,frame] of Object.entries(_ytPlayers||{})){try{frame.remove();}catch(e){}delete _ytPlayers[pid];}
     if(_musicAudio&&!_musicAudio.paused){try{_musicAudio.pause();}catch(e){}}
   }
@@ -13306,6 +13426,7 @@ function enterGlowstr() {
   glowstrLoadFeedFilterPrefs();
   loadBookmarks();
   loadProfileCache();
+  void glowstrLoadOwnProfileCache();
   const relayUrls = Object.keys(state.relays);
   (relayUrls.length ? relayUrls : DEFAULT_RELAYS).forEach(connectRelay);
   initApp();
@@ -13676,7 +13797,7 @@ function glowstrHandleDynamicAction(event) {
     case 'show-edit-profile': showEditProfile(); break;
     case 'show-qr': showQrCode(el.dataset.pubkey || ''); break;
     case 'verify-user-notes': verifyUserNotes(el.dataset.pubkey || ''); break;
-    case 'toggle-profile-gallery': toggleProfileTab('gallery', el.dataset.pubkey || ''); break;
+    case 'profile-tab': toggleProfileTab(el.dataset.tab); break;
     case 'copy-private-key': glowstrCopyPrivateKey(); break;
   }
 }

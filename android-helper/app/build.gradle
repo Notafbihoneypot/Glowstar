@@ -10,8 +10,8 @@ android {
         applicationId 'org.glowstr.meshbridge'
         minSdk 29
         targetSdk 36
-        versionCode 37
-        versionName '0.3.25'
+        versionCode 38
+        versionName '0.3.26'
     }
 
     // Owner-held signing key lives in offline Qubes only. Release artifacts

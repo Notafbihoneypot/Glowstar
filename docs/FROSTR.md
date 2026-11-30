@@ -61,6 +61,16 @@ reach the signer again. If Android cannot read the pairing, switching back to
 Glowstr after unlocking retries the read without deleting the pairing. If saving
 fails, **Keys / Signer** shows a warning; the current connection remains usable.
 
+Switching signing accounts in Frost Fed Bunker stops the bunker and invalidates
+the old pairing. Turn the bunker back on under the selected account and copy its
+new link. In Glowstr, choose **Keys / Signer → Disconnect**, then enter the
+selected account's npub and the new link under **Frost Fed Bunker / FROSTR**.
+A timeout alone does not remove your saved pairing.
+
+If the saved signer relay cannot connect, Glowstr can try another relay listed
+by the signer. Once Glowstr sends a request, it does not retry it on another
+relay: the signer might already be waiting for your approval.
+
 Logout immediately deletes local session records, cancels pending operations, and
 attempts NIP-46 `logout`. If the signer is offline or does not support revocation,
 Glowstr reports that you should revoke its connection in Igloo. Deleting the local

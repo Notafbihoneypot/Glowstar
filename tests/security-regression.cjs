@@ -25,7 +25,7 @@ const element=id=>{
   return elements.get(id);
 };
 const localStorage=storage(), sessionStorage=storage();
-const documentEvents=new Map(), toasts=[];
+const documentEvents=new Map(), windowEvents=new Map(), toasts=[];
 const nativeRecords=new Map();
 const native={
   loadRememberedPublicState:()=>nativeRecords.get('public')||'',
@@ -40,7 +40,7 @@ const native={
   clearRememberedLocalSigner:()=>{nativeRecords.delete('local');return true;},
 };
 const c=vm.createContext({crypto:webcrypto,TextEncoder,TextDecoder,Uint8Array,console,setTimeout,clearTimeout,AbortController,URL,URLSearchParams,btoa,atob,
-  localStorage,sessionStorage, window:{GlowstrAndroid:native,addEventListener(){}},
+  localStorage,sessionStorage,navigator:{onLine:true},window:{GlowstrAndroid:native,addEventListener:(type,fn)=>windowEvents.set(type,fn)},
   document:{getElementById:element,addEventListener:(type,fn)=>documentEvents.set(type,fn),visibilityState:'visible'},
   location:{protocol:'https:',origin:'https://test.invalid',pathname:'/'},
   showToast:message=>toasts.push(message),showLoggedIn:()=>{},glowstrMaskPrivateKeyDisplay:()=>{},glowstrSyncPersistUi:()=>{},
@@ -67,7 +67,10 @@ vm.runInContext(section('function logout()', 'function glowstrMaskPrivateKeyDisp
 vm.runInContext(section('function glowstrReplaceSubscription(', 'function glowstrChunkPubkeys('),c);
 vm.runInContext(section('const GLOWSTR_CORE_RELAY_TARGET', 'function glowstrClaimCoreRelay('),c);
 vm.runInContext(section('function glowstrRefreshActivitySubscriptions(', 'function logout('),c);
-vm.runInContext(section('let _activeConnections = 0;', 'function checkAllConnectionsFailed('),c);
+vm.runInContext(section('function glowstrReconnectPublicRelays(', 'function checkAllConnectionsFailed('),c);
+vm.runInContext(section('function broadcastEvent(', '// ═══ NIP-65 OUTBOX MODEL'),c);
+vm.runInContext(section('async function publishNote(', '// SEARCH'),c);
+vm.runInContext(section('function glowstrHasWritableConnection(', 'async function glowstrUpdateOfflineBadge('),c);
 vm.runInContext(section('const GLOWSTR_RELAY_V42', 'function glowstrAttachFirstPartyV42('),c);
 vm.runInContext(section('const GLOWSTR_FEED_FILTER_KEY', 'function glowstrUpdateFeedFilterUi('),c);
 vm.runInContext(section('const GLOWSTR_PROFILE_NOTE_LIMIT', 'async function glowstrFetchOpenProfile('),c);
@@ -118,11 +121,23 @@ async function testRespond(ws, request) {
 }`,c);
 class FakeSocket {
   static OPEN=1;
-  constructor(url) {this.url=url;this.readyState=0;setTimeout(()=>{if(this.readyState!==3){this.readyState=1;this.onopen?.();}},0);}
+  static unavailable = new Set();
+  constructor(url) {
+    this.url=url;
+    this.readyState=0;
+    setTimeout(()=>{
+      if(this.readyState===3) return;
+      if(FakeSocket.unavailable.has(url)) { this.onerror?.(); this.close(); return; }
+      this.readyState=1; this.onopen?.();
+    },0);
+  }
   send(data) {
     const parsed=JSON.parse(data);
     if(parsed[0]==='REQ') this.sid=parsed[1];
-    if(parsed[0]==='EVENT') {c.testSocket=this;c.testRequest=parsed[1];run('testRespond(testSocket,testRequest)').catch(e=>{console.error(e);this.onerror?.();});}
+    if(parsed[0]==='EVENT') {
+      if(parsed[1].kind!==24133) { this.published=parsed[1]; return; }
+      c.testSocket=this;c.testRequest=parsed[1];run('testRespond(testSocket,testRequest)').catch(e=>{console.error(e);this.onerror?.();});
+    }
   }
   close() {if(this.readyState===3)return;this.readyState=3;this.onclose?.();}
 }
@@ -204,27 +219,31 @@ c.WebSocket=FakeSocket;
   assert.equal(signed.pubkey,account);c.signed=signed;assert(await run('verifyEvent(signed)'));
   const encrypted=await run(`nip44EncryptUniversal('Private message', await derivePublicKey(testRecipientSecret))`);c.encrypted=encrypted;
   assert.equal(await run(`nip44DecryptUniversal(encrypted,await derivePublicKey(testRecipientSecret))`),'Private message');
-  c.renderRelayList=c.setLoading=c.updateRelayIndicator=c.glowstrClaimCoreRelay=c.glowstrRefreshCoreSubscriptions=
-    c.subscribeUserSpecificEvents=c.glowstrSubscribeSocketToActiveChat=()=>{};
+  c.renderRelayList=c.setLoading=c.updateRelayIndicator=c.glowstrClaimCoreRelay=c.glowstrReleaseCoreRelay=
+    c.glowstrRefreshCoreSubscriptions=c.subscribeUserSpecificEvents=c.glowstrSubscribeSocketToActiveChat=()=>{};
   const rendered=[];
   c.renderNote=ev=>rendered.push(ev.id);
   c.bufferOrRenderNote=()=>{};
   c.updateFeedCount=()=>{};
-  run(`state.nip46=null; connectRelay(GLOWSTR_RELAY_V42.relay)`);
+  run(`state.nip46=null; state.relays={[GLOWSTR_RELAY_V42.relay]:{status:'disconnected',attempts:3}}`);
+  windowEvents.get('online')();
   for(let i=0;i<100 && run("Object.values(state.relays)[0].status")!=='connected';i++) await new Promise(r=>setTimeout(r,2));
   assert.equal(run("Object.values(state.relays)[0].status"),'connected');
   assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record,'Feed relay connection must not erase a pairing that was not loaded');
-  run(`loadSavedState();state.eventsById={};state.eventIds=new Set();state.hashtags={};state.eventCount=0;`);
-  const note=await run(`signEventUniversal({kind:1,created_at:Math.floor(Date.now()/1000),tags:[],content:'Accepted without relay echo'})`);
+  run(`glowstrResumeRemoteSigner();state.eventsById={};state.eventIds=new Set();state.hashtags={};state.eventCount=0;`);
+  c.glowstrClearComposerAfterLocalSave=()=>{element('compose-input').value='';};
+  c.closeMobileComposer=()=>{};
+  element('compose-input').value='Accepted without relay echo';
+  await run('publishNote()');
+  const note=run('state.relays[GLOWSTR_RELAY_V42.relay].ws.published');
+  assert.equal(note?.content,'Accepted without relay echo');
+  assert.equal(note.pubkey,account);
   c.testNote=note;
-  run(`glowstrRememberPublishV42(testNote);connectRelay(GLOWSTR_RELAY_V42.relay)`);
-  for(let i=0;i<100 && run("Object.values(state.relays)[0].status")!=='connected';i++) await new Promise(r=>setTimeout(r,2));
-  assert.equal(run("Object.values(state.relays)[0].status"),'connected');
   await run(`Object.values(state.relays)[0].ws.onmessage({data:JSON.stringify(['OK',testNote.id,true,''])})`);
   assert.deepEqual(rendered,[note.id]);
   assert.equal(run('_glowstrPendingPublishesV42.has(testNote.id)'),false);
   run('state.relays={}');
-  pass('first-party relay acknowledgment renders the signed note without waiting for an echo');
+  pass('posting resumes when the network returns, and relay acknowledgment renders the note without an echo');
 
   await assert.rejects(run(`encryptDmUniversal('Legacy',await derivePublicKey(testRecipientSecret))`),/NIP-17/);
   pass('remote event signing and NIP-44 messaging; FROSTR legacy NIP-04 disabled');
@@ -254,7 +273,9 @@ c.WebSocket=FakeSocket;
   run(`testMode='deny'`);
   await assert.rejects(run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Denied'})`),/denied/);
   run(`testMode='disconnect'`);await assert.rejects(run(`nip46Request('ping',[],1000)`),/disconnected/);
-  run(`testMode='timeout'`);await assert.rejects(run(`nip46Request('ping',[],40)`),/timeout/);
+  run(`testMode='timeout'`);
+  await assert.rejects(run(`nip46Request('ping',[],40)`),/timeout.*switched accounts.*pair again with the new bunker link/);
+  assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record,'A timeout must not delete the saved pairing');
   assert.equal(run('_glowstrNip46Pending.size'),0);
   pass('signer changes, denial, disconnect and timeout fail closed and clean up');
   // Closing loses the WebView, not the Android records. An unreadable vault is not logout.
@@ -279,6 +300,24 @@ c.WebSocket=FakeSocket;
   assert.deepEqual(JSON.parse(nativeRecords.get('remote')),record);
   run(`testMode='normal'`);assert.equal(await run(`nip46Request('ping',[],1000)`),'pong');
   pass('cold restore keeps the account; unlock and signer return reuse the same pairing');
+  const backup='wss://backup.test.invalid/';
+  const failoverRecord=structuredClone(record);
+  failoverRecord.nip46.relays.push(backup);
+  nativeRecords.set('remote',JSON.stringify(failoverRecord));
+  sessionStorage.clear();
+  FakeSocket.unavailable.add(record.nip46.relay);
+  run(`state.nip46=null; loadSavedState(); testRequests.length=0`);
+  const recovered=await run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Post after a cold restart'})`);
+  assert.equal(recovered.pubkey,account);
+  assert.deepEqual(Array.from(run('testRequests.map(r=>r.method)')),['sign_event']);
+  assert.equal(run('state.nip46.relay'),backup);
+  assert.deepEqual(JSON.parse(nativeRecords.get('remote')),failoverRecord);
+  FakeSocket.unavailable.clear();
+  run(`testMode='disconnect'; testRequests.length=0`);
+  await assert.rejects(run(`signEventUniversal({kind:1,created_at:1700000004,tags:[],content:'Do not ask twice'})`),/disconnected/);
+  assert.deepEqual(Array.from(run('testRequests.map(r=>r.method)')),['sign_event']);
+  run(`testMode='normal'`);
+  pass('a restored pairing uses its backup before sending, but never replays a submitted signature request');
   const publicRecord=JSON.parse(nativeRecords.get('public')); publicRecord.publicKey=signer;
   nativeRecords.set('public',JSON.stringify(publicRecord));
   run(`state.publicKey=null;state.nip46=null;state.signerMethod=null;`);sessionStorage.clear();run('loadSavedState()');
